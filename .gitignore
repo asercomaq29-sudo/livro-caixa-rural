@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+*.xlsx
+!tests/**/*.xlsx
+config/*
+!config/cliente_exemplo.json
+.DS_Store
+dist/
+build/
+*.egg-info/
