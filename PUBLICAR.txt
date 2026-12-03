@@ -1,0 +1,21 @@
+============================================================
+  LIVRO CAIXA RURAL – Como publicar / usar
+============================================================
+
+USO LOCAL (escritório)
+----------------------
+Windows: dê dois cliques em RODAR_WEB.bat
+Linux/Mac: bash RODAR_WEB.sh
+
+STREAMLIT COMMUNITY CLOUD
+-------------------------
+1. Repositório GitHub: asercomaq29-sudo/livro-caixa-rural (privado)
+2. https://share.streamlit.io → New app
+3. Main file: app_web.py
+4. Requirements: requirements.txt
+5. Acesso somente a convidados (LGPD)
+
+CLI
+---
+pip install -r requirements.txt
+python app_livro_caixa.py -p monitor.xlsx -x lote.zip -c config/cliente_exemplo.json -o saida.xlsx
