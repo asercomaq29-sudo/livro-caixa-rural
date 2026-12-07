@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.xlsx
+*.zip
+config/*.json
+!config/cliente_exemplo.json
