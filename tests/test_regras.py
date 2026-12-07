@@ -193,6 +193,22 @@ def test_classificacao_direta_pessoal(produto, emitente):
     assert r.solicitar == "NÃO"
 
 
+@pytest.mark.parametrize("produto,emitente,esperado", [
+    ("ASICS MAGIC SPEED", "ASICS", "VERMELHO"),
+    ("TENIS ESPORTIVO ASICS MAGIC SPEED", "LOJA DE ESPORTES", "VERMELHO"),
+    ("VISTORIA VEICULAR", "ISO INSPECOES", "VERMELHO"),
+    ("PORSCHE 911 CARRERA GTS", "MRH", "VERMELHO"),
+    ("G4 VALET SERVICO AUTOMOTIVO", "G4 VALET", "VERMELHO"),
+    ("APLICACAO DE PELICULA", "ESTETICA AUTOMOTIVA", "VERMELHO"),
+    ("OBRA NA FAZENDA OLHOS D AGUA", "BARRA PROJETOS", "VERDE"),
+])
+def test_casos_reais_v17(produto, emitente, esperado):
+    row = {"produto": produto, "natureza": "SERVICO" if "OBRA" in produto or "VISTORIA" in produto else "COMPRA",
+           "cfop": "5102", "tipo": "nfse" if "OBRA" in produto or "VISTORIA" in produto else "nfe",
+           "destinatario": "JOAO DA SILVA", "cpf": "11122233344", "emitente": emitente}
+    assert classificar_nota(row, R, P).classif == esperado
+
+
 def test_cancelada_mantem_linha_e_nao_solicita():
     r = classificar_nota({"produto": "SEMENTE", "natureza": "VENDA", "cfop": "5102", "tipo": "nfe", "status": "Cancelada"}, R, P)
     assert (r.classif, r.solicitar) == ("VERDE", "NÃO") and "CANCELADA" in r.motivo
