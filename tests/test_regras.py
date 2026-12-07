@@ -209,6 +209,18 @@ def test_casos_reais_v17(produto, emitente, esperado):
     assert classificar_nota(row, R, P).classif == esperado
 
 
+@pytest.mark.parametrize("produto,emitente", [
+    ("NITRATO SABORIZADO LARANJA E MORANGO 450G", "EMPRESA DE ALIMENTOS E BEBIDAS LTDA"),
+    ("NITRATO SABORIZADO MORANGO", "SUPLEMENTOS LTDA"),
+])
+def test_nitrato_humano_saborizado(produto, emitente):
+    row = {"produto": produto, "natureza": "VENDA", "cfop": "5102", "tipo": "nfe",
+           "destinatario": "JOAO DA SILVA", "cpf": "11122233344", "emitente": emitente}
+    r = classificar_nota(row, R, P)
+    assert r.classif == "VERMELHO"
+    assert r.solicitar == "NÃO"
+
+
 def test_cancelada_mantem_linha_e_nao_solicita():
     r = classificar_nota({"produto": "SEMENTE", "natureza": "VENDA", "cfop": "5102", "tipo": "nfe", "status": "Cancelada"}, R, P)
     assert (r.classif, r.solicitar) == ("VERDE", "NÃO") and "CANCELADA" in r.motivo

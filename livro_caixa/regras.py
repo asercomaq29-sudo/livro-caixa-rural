@@ -203,6 +203,14 @@ def _classificar(tipo, natureza, produto, cfop, row, regras, produtor, xml) -> R
     ecommerce = regras.achar("pessoal_ecommerce_emitente", emitente)
     pessoal_direto = regras.achar("pessoal_direto", texto_total)
 
+    nitrato_humano = re.search(
+        r"(?<![A-Z0-9])(NITRATO.*SABORIZADO|NITRATO.*(LARANJA|MORANGO)|SABORIZADO.*NITRATO)"
+        r"|(SUPLEMENTO|ALIMENTO|BEBIDA).*(NITRATO)|(NITRATO).*(SUPLEMENTO|ALIMENTO|BEBIDA)",
+        normalizar(texto_total),
+    )
+    if nitrato_humano:
+        return _r("VERMELHO", "Nitrato saborizado para consumo/suplementação humana (não insumo agrícola).")
+
     if pessoal and rural and not tapete_banco_maquina:
         return _r("LARANJA", f"Divergência: termos pessoais ('{pessoal}') e rurais ('{rural}') na mesma nota.")
 
