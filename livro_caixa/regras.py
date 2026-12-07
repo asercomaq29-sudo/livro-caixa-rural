@@ -197,7 +197,8 @@ def _classificar(tipo, natureza, produto, cfop, row, regras, produtor, xml) -> R
 
     # Exceções: vínculo agro explícito ou produto rural prevalece sobre regras pessoais/e-commerce.
     agro_emitente = regras.achar("pessoal_excecoes", emitente)
-    rural_explicitamente = bool(rural) or bool(regras.achar("marcadores_rurais", texto_total))
+    rural_explicitamente = (bool(rural) or bool(regras.achar("marcadores_rurais", texto_total))
+                            or bool(regras.achar("emitente_rural", emitente)))
     nunca_rural = regras.achar("pessoal_nunca_rural", texto_total)
     ecommerce = regras.achar("pessoal_ecommerce_emitente", emitente)
 

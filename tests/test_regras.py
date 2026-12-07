@@ -108,6 +108,28 @@ def test_leilao_e_peca_maquina():
     assert classificar_nota(row, R, P).classif == "VERDE"
 
 
+@pytest.mark.parametrize("produto,emitente,esperado", [
+    ("TOMOGRAFIA COMPUTADORIZADA", "", "VERMELHO"),
+    ("STREAMING", "STREAMING LTDA", "VERMELHO"),
+    ("BICICLETA", "", "VERMELHO"),
+    ("PIZZA GRANDE", "PIZZARIA CENTRAL", "VERMELHO"),
+    ("INSULFILM AUTOMOTIVO", "VITRIFICACAO", "VERMELHO"),
+    ("CURRAL PARA BOVINOS", "", "VERDE"),
+    ("CAMARA DE AR AGRICOLA TR15", "", "VERDE"),
+    ("CALC AGRICOLA", "", "VERDE"),
+])
+def test_novas_regras_v13(produto, emitente, esperado):
+    row = {"produto": produto, "natureza": "COMPRA", "cfop": "5102", "tipo": "nfe",
+           "destinatario": "JOAO DA SILVA", "cpf": "11122233344", "emitente": emitente}
+    assert classificar_nota(row, R, P).classif == esperado
+
+
+def test_emitente_laboratorio_rural():
+    row = {"produto": "ANALISE LABORATORIAL", "natureza": "SERVICO", "cfop": "5102", "tipo": "nfse",
+           "destinatario": "JOAO DA SILVA", "cpf": "11122233344", "emitente": "CLINICA DO LEITE"}
+    assert classificar_nota(row, R, P).classif == "VERDE"
+
+
 def test_cancelada_mantem_linha_e_nao_solicita():
     r = classificar_nota({"produto": "SEMENTE", "natureza": "VENDA", "cfop": "5102", "tipo": "nfe", "status": "Cancelada"}, R, P)
     assert (r.classif, r.solicitar) == ("VERDE", "NÃO") and "CANCELADA" in r.motivo
