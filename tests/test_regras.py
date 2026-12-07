@@ -159,6 +159,18 @@ def test_suplemento_e_medicamento_rural(produto):
     assert classificar_nota(row, R, P).classif != "VERMELHO"
 
 
+@pytest.mark.parametrize("emitente,produto", [
+    ("AMAZON SERVICOS DE VAREJO DO BRASIL LTDA", "DISPONIBILIZACAO, SEM CESSSAO"),
+    ("MERCADO LIVRE", "PRODUTO SEM DESCRICAO CLARA"),
+    ("SHOPEE BRASIL", "VENDA DE MERCADORIA"),
+    ("NETFLIX ENTRETAINMENT", "STREAMING PREMIUM"),
+])
+def test_ecommerce_sem_descricao_pessoal(emitente, produto):
+    row = {"produto": produto, "natureza": "VENDA", "cfop": "5102", "tipo": "nfe",
+           "destinatario": "JOAO DA SILVA", "cpf": "11122233344", "emitente": emitente}
+    assert classificar_nota(row, R, P).classif == "VERMELHO"
+
+
 def test_cancelada_mantem_linha_e_nao_solicita():
     r = classificar_nota({"produto": "SEMENTE", "natureza": "VENDA", "cfop": "5102", "tipo": "nfe", "status": "Cancelada"}, R, P)
     assert (r.classif, r.solicitar) == ("VERDE", "NÃO") and "CANCELADA" in r.motivo
