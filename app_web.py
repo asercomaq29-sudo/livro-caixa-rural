@@ -16,8 +16,9 @@ st.markdown(
     """
 <style>
 [data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"],
-[data-testid="stSidebar"], footer { display: none !important; }
-[data-testid="stAppViewContainer"] { background: #f2f5f2; }
+[data-testid="stSidebar"], [data-testid="stAppHeader"], [data-testid="stAppToolbar"],
+header, .stAppHeader, .stAppToolbar, footer { display: none !important; height: 0 !important; min-height: 0 !important; }
+html, body, [data-testid="stAppViewContainer"] { margin: 0 !important; padding: 0 !important; background: #f2f5f2; }
 [data-testid="stMain"], [data-testid="stMainBlockContainer"] {
   padding: 0 !important;
   max-width: none !important;
