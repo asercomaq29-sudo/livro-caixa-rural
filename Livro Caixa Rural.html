@@ -1,0 +1,476 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Livro Caixa Rural</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: ferramenta de bancada em coluna única; três passos numerados (a ordem importa), resultado logo abaixo. */
+:root{--bg:#f2f5f2;--surface:#fff;--surface2:#eaf0ea;--ink:#17211b;--muted:#586559;--line:#d3dcd4;--accent:#215a39;--accent-ink:#fff;--accent-soft:#e0eee4;
+--verde-bg:#c6efce;--verde-fg:#0b5a1c;--amarelo-bg:#ffeb9c;--amarelo-fg:#7a4a00;--vermelho-bg:#ffc7ce;--vermelho-fg:#8f0a1a;--azul-bg:#bdd7ee;--azul-fg:#17456f;--laranja-bg:#fce4d6;--laranja-fg:#a4470c;
+--warn-bg:#fff3d1;--warn-fg:#6b4a00;--err:#b3261e;--sky:#dcece2;--sun:#f0c765;--hill1:#bcd7c4;--hill2:#8dbd9d;--field:#5d9c73;--row:#488560;--barn:#a85a47;--roof:#76402f;--silo:#eef2ee;--silo2:#c8d3ca;--font-head:"Space Grotesk",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1511;--surface:#171f19;--surface2:#1d2820;--ink:#e8eee9;--muted:#9aab9e;--line:#2c3a30;--accent:#7fc596;--accent-ink:#0b1a10;--accent-soft:#1c3324;
+--verde-bg:#1f4a2b;--verde-fg:#c2f1cc;--amarelo-bg:#4d4012;--amarelo-fg:#ffe58a;--vermelho-bg:#5a232b;--vermelho-fg:#ffc3ca;--azul-bg:#1f3a55;--azul-fg:#c2ddf5;--laranja-bg:#573018;--laranja-fg:#ffd3b6;--warn-bg:#3b3214;--warn-fg:#ffe08a;--err:#ff8a80;--sky:#15241c;--sun:#d6b352;--hill1:#21372a;--hill2:#2c4837;--field:#37604a;--row:#2b4c39;--barn:#86493a;--roof:#62342a;--silo:#a9b6ac;--silo2:#899689;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1511;--surface:#171f19;--surface2:#1d2820;--ink:#e8eee9;--muted:#9aab9e;--line:#2c3a30;--accent:#7fc596;--accent-ink:#0b1a10;--accent-soft:#1c3324;
+--verde-bg:#1f4a2b;--verde-fg:#c2f1cc;--amarelo-bg:#4d4012;--amarelo-fg:#ffe58a;--vermelho-bg:#5a232b;--vermelho-fg:#ffc3ca;--azul-bg:#1f3a55;--azul-fg:#c2ddf5;--laranja-bg:#573018;--laranja-fg:#ffd3b6;--warn-bg:#3b3214;--warn-fg:#ffe08a;--err:#ff8a80;--sky:#15241c;--sun:#d6b352;--hill1:#21372a;--hill2:#2c4837;--field:#37604a;--row:#2b4c39;--barn:#86493a;--roof:#62342a;--silo:#a9b6ac;--silo2:#899689;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font-body);padding-block:0}
+.wrap{max-width:820px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left,0px)) 56px max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-direction:column;gap:6px;margin-bottom:24px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+ .theme-row{display:flex;justify-content:flex-end;margin:-2px 0 2px}
+ .theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 12px;font:600 12px var(--font-body);cursor:pointer}
+ .theme-btn:hover{border-color:var(--accent);color:var(--ink)}
+ .clear-row{display:flex;justify-content:flex-end;margin:8px 0 0}
+ .clear-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:8px 12px;font:600 12px var(--font-body);cursor:pointer}
+ .clear-btn:hover{border-color:var(--err);color:var(--err)}
+h1{font:700 30px/1.15 var(--font-head);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.ver{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:99px}
+.hero{height:150px;border-radius:16px;overflow:hidden;margin-bottom:20px;border:1px solid var(--line)}
+.hero svg{display:block;width:100%;height:100%}
+@media(max-width:600px){.hero{height:112px}}
+.lead{margin:0;color:var(--muted);max-width:62ch}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.step-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 13px/26px var(--font-head);text-align:center}
+h2{font:600 17px/1.3 var(--font-head);margin:0}
+.tag{margin-left:auto;font-size:12px;color:var(--muted)}
+.drop{position:relative;display:flex;align-items:center;gap:14px;border:1.5px dashed var(--line);border-radius:12px;background:var(--surface2);padding:16px;min-width:0;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop.has{border-style:solid;border-color:var(--accent)}
+.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.drop svg{flex:none;width:30px;height:30px;color:var(--accent)}
+.drop-txt{min-width:0}
+.drop-main{font-weight:600;overflow-wrap:anywhere}
+.drop-sub{font-size:13px;color:var(--muted)}
+.help{margin:10px 0 0;font-size:13px;color:var(--muted)}
+details.adv>summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+details.adv[open]>summary::before{transform:rotate(45deg)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.fields .full{grid-column:1/-1}
+@media(max-width:600px){.fields{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:0 0 4px}
+input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=text]::placeholder{color:var(--muted);opacity:.7}
+input[type=text]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-weight:400;font-size:14px;margin:0}
+.check input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.btn{font:600 15px/1 var(--font-body);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn svg{width:18px;height:18px}
+#go{width:100%;margin:4px 0 0}
+#out{margin-top:26px}
+.res-title{font:600 18px/1.3 var(--font-head);margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;margin-bottom:16px}
+.stat{position:relative;display:flex;flex-direction:column;gap:2px;border-radius:12px;padding:12px 14px;min-width:0}
+.stat>svg{position:absolute;top:12px;right:12px;width:22px;height:22px;opacity:.75}
+.stat strong{font:700 30px/1.1 var(--font-head);font-variant-numeric:tabular-nums}
+.stat span{font-weight:600;font-size:14px}
+.stat small{font-size:12px;opacity:.85}
+.stat[data-c=verde]{background:var(--verde-bg);color:var(--verde-fg)}
+.stat[data-c=amarelo]{background:var(--amarelo-bg);color:var(--amarelo-fg)}
+.stat[data-c=vermelho]{background:var(--vermelho-bg);color:var(--vermelho-fg)}
+.stat[data-c=azul]{background:var(--azul-bg);color:var(--azul-fg)}
+.stat[data-c=laranja]{background:var(--laranja-bg);color:var(--laranja-fg)}
+.btn.big{padding:14px 26px}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.note a{color:var(--accent);font-weight:600}
+.result-detail{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+ul.notice{list-style:none;margin:0;padding:12px 14px;background:var(--warn-bg);color:var(--warn-fg);border-radius:10px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.result-detail details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.result-detail summary{cursor:pointer;font-weight:600}
+ul.info{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.err{color:var(--err);font-weight:600}
+.working{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.drop,details.adv>summary::before{transition:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<div class="wrap">
+<header>
+<div class="hero" aria-hidden="true"><svg viewBox="0 0 800 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="fld"><path d="M0 134Q200 120 420 128T800 124V160H0Z"/></clipPath></defs>
+<rect width="800" height="160" fill="var(--sky)"/>
+<circle cx="650" cy="42" r="20" fill="var(--sun)"/>
+<g fill="none" stroke="var(--hill2)" stroke-width="2" stroke-linecap="round"><path d="M540 34q6-6 12 0q6-6 12 0"/><path d="M575 24q5-5 10 0q5-5 10 0"/></g>
+<path d="M0 100Q120 60 260 88T520 80T800 92V160H0Z" fill="var(--hill1)"/>
+<g fill="var(--hill2)"><rect x="170" y="84" width="3" height="10"/><circle cx="171.5" cy="80" r="9"/><rect x="204" y="88" width="3" height="9"/><circle cx="205.5" cy="85" r="7"/><rect x="590" y="82" width="3" height="10"/><circle cx="591.5" cy="78" r="8"/></g>
+<g transform="translate(200 0)"><rect x="118" y="80" width="46" height="28" fill="var(--barn)"/><polygon points="113,80 141,62 169,80" fill="var(--roof)"/><rect x="134" y="92" width="14" height="16" fill="var(--roof)"/>
+<rect x="172" y="68" width="15" height="42" fill="var(--silo)"/><path d="M172 68a7.5 7.5 0 0 1 15 0z" fill="var(--silo2)"/></g>
+<path d="M0 118Q160 86 330 110T640 104T800 112V160H0Z" fill="var(--hill2)"/>
+<path d="M0 134Q200 120 420 128T800 124V160H0Z" fill="var(--field)"/>
+<g clip-path="url(#fld)" stroke="var(--row)" stroke-width="2.5"><line x1="470" y1="116" x2="-120" y2="160"/><line x1="470" y1="116" x2="-10" y2="160"/><line x1="470" y1="116" x2="100" y2="160"/><line x1="470" y1="116" x2="210" y2="160"/><line x1="470" y1="116" x2="320" y2="160"/><line x1="470" y1="116" x2="430" y2="160"/><line x1="470" y1="116" x2="540" y2="160"/><line x1="470" y1="116" x2="650" y2="160"/><line x1="470" y1="116" x2="760" y2="160"/><line x1="470" y1="116" x2="870" y2="160"/><line x1="470" y1="116" x2="980" y2="160"/></g>
+</svg></div>
+<div class="theme-row"><button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro e escuro">Claro / Escuro</button></div>
+<div class="brand"><h1>Livro Caixa Rural</h1><span class="ver">v13</span></div>
+<p class="lead">Triagem do Monitor Fiscal. Classifica cada nota e gera o Excel com as 5 abas. Tudo roda no seu navegador e os arquivos não são enviados a nenhum servidor.</p>
+</header>
+
+<section class="step"><div class="step-head"><span class="n">1</span><h2>Planilha do Monitor Fiscal</h2><span class="tag">obrigatório</span></div>
+<label class="drop" data-vazio="Escolha ou arraste a planilha" data-dica="Arquivo .xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="drop-txt"><span class="drop-main">Escolha ou arraste a planilha</span><br><span class="drop-sub">Arquivo .xlsx</span></span><input type="file" id="fPlan" accept=".xlsx,.xls" aria-label="Planilha do Monitor Fiscal"></label></section>
+
+<section class="step"><div class="step-head"><span class="n">2</span><h2>XMLs das notas</h2><span class="tag">recomendado</span></div>
+<label class="drop" data-vazio="Escolha ou arraste os ZIPs ou XMLs" data-dica="Pode enviar vários arquivos de uma vez"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M1 3h22v5H1zM10 12h4"/></svg><span class="drop-txt"><span class="drop-main">Escolha ou arraste os ZIPs ou XMLs</span><br><span class="drop-sub">Pode enviar vários arquivos de uma vez</span></span><input type="file" id="fXml" accept=".zip,.xml" multiple aria-label="XMLs das notas"></label>
+<p class="help">Com os XMLs a aplicação confere endereço de entrega, IE do destinatário e tomador do frete. Sem eles, mais notas ficam em dúvida.</p></section>
+
+<section class="step"><div class="step-head"><span class="n">3</span><h2>Produtor e endereços</h2><span class="tag">opcional</span></div>
+<details class="adv"><summary>Ajustar dados do cliente</summary>
+<p class="help">Em branco, a aplicação identifica o produtor e a inscrição estadual pela própria planilha. Os termos que você digitar somam aos termos genéricos (FAZENDA, FAZ, FZ, SÍTIO, CHÁCARA, ZONA RURAL, ÁREA RURAL, RURAL, GLEBA… e APARTAMENTO, CONDOMÍNIO…).</p>
+<div class="fields">
+<div><label for="pNome">Nome do produtor</label><input type="text" id="pNome"></div>
+<div><label for="pDoc">CPF/CNPJ do produtor</label><input type="text" id="pDoc"></div>
+<div class="full"><label for="iProd">Inscrição(ões) estadual(is) do produtor rural</label><input type="text" id="iProd" placeholder="0012770280066"></div>
+<div class="full"><label for="eFaz">Termos do endereço da propriedade (separe por vírgula)</label><input type="text" id="eFaz" placeholder="FAZENDA PRIMAVERA, ZONA RURAL"></div>
+<div class="full"><label for="ePes">Termos do endereço residencial (separe por vírgula)</label><input type="text" id="ePes" placeholder="CONDOMINIO X, RUA TAL"></div>
+<div><label for="cFaz">CEPs da propriedade</label><input type="text" id="cFaz"></div>
+<div><label for="cPes">CEPs residenciais</label><input type="text" id="cPes"></div>
+<div class="full"><label class="check"><input type="checkbox" id="usaIE" checked> <span>Considerar a IE do produtor na nota como prova de uso rural</span></label></div>
+</div></details></section>
+
+<button class="btn" id="go" disabled>Analisar notas</button>
+<div class="clear-row"><button type="button" class="clear-btn" id="clearData">Limpar dados da tela</button></div>
+<div id="out" aria-live="polite"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+"use strict";
+/* ---------- utilidades ---------- */
+const N=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/\s+/g," ").trim();
+const D=s=>String(s??"").replace(/\D/g,"");
+const RX=l=>{const p=l.map(t=>{t=N(t);const pre=t.endsWith("*");t=t.replace(/\*$/,"").trim();
+ return t?"(?<![A-Z0-9])"+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(pre?"":"(?![A-Z0-9])"):null}).filter(Boolean);
+ return p.length?new RegExp(p.join("|")):null};
+const hit=(rx,s)=>{if(!rx||!s)return null;const m=rx.exec(N(s));return m?m[0]:null};
+const L=s=>RX(s.split("|"));
+const lista=s=>s.split(",").map(x=>x.trim()).filter(Boolean);
+const rng=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(String(i));return o};
+
+/* ---------- regras (mesmas do projeto Python) ---------- */
+const R={
+canc:L("CANCEL*|DENEG*|INUTILIZ*"),freteN:L("TRANSPORTE*|FRETE*|CARRETO*"),
+remN:L("REMESSA*|RETORNO*|DEMONSTRACAO|BONIFICACAO|DOACAO|SIMPLES FATURAMENTO|SIMPLES FAT|ENTREGA FUTURA|DEVOLUCAO|DEV"),
+pesP:L("VESTIDO*|SAIA|BLUSA*|CAMISETA*|SUETER*|CASACO*|CALCA|CALCAS|LEGGING*|SUTIA*|ROUPA*|ROUPAO|VESTUARIO|CALCADO*|TENIS|MEIAS|COSMETICO*|SHAMPOO*|CREME|PERFUME*|JOIA*|PULSEIRA*|COLCHA*|TAPETE*|ABAJUR*|SOFA*|MOVEIS|VASO EM VIDRO|OLEO DE COZINHA|CAMISA*|SAPATO*|SANDALIA*|CHINELO*|BOLSA*|MOCHILA*|PANELA*|COPO*|PRATO*|LIQUIDIFICADOR*|AIR FRYER|FRITADEIRA*|CAFETEIRA*|LENCOL|LENCOIS|TOALHA*|TRAVESSEIRO*|SABONETE*|FRALDA*|BRINQUEDO*|FONE DE OUVIDO|FONES DE OUVIDO"),
+pesS:L("DESIGN +|SOBRANCELHA*|EPILACAO|ESTETICA|BELEZA|PSICOLOG*|CIRURGIA*|CONSULTA MEDICA|ANESTESIOLOGIA|ODONTOLOG*|HOSPEDAGEM|HOSPESDAGEM|RESIDENCIAL"),
+pesX:L("VETERINAR*|ANIMAL*|ANIMAIS|BOVIN*|SUIN*|EQUIN*|GADO"),
+rurP:L("DEFENSIVO*|HERBICIDA*|INSETICIDA*|FUNGICIDA*|SEMENTE*|SEM SOJA|SEM MILHO|SEM SORGO|FERTILIZANT*|FERT|UREIA|ADUBO*|RACAO|RACOES|VERMIFUGO*|CARRAPATICIDA*|ARAME FARPADO|ARAME OVALADO|ARAME LISO|CERCA ELETRICA|ELETRIFICADOR*|MOURAO*|IRRIGACAO|PIVO|TRATOR*|ESCARIFICADORA*|MOTOSSERRA*|NEMATOIDE*|ROUNDUP|GLIFOSATO|GLUFOSINATO|ABAMECTIN*|IMAZETAPIR|FLUMIOXAZINA|BIFENTRINA|AGROPECUAR*|AGRICOLA*|ACARICIDA*|NEMATICIDA*|AGROQUIMICO*|FORMICIDA*|BIOESTIMULANTE*|INOCULANTE*|ADUBACAO|CORRETIVO*|CALAGEM|MAGNESIO*|NITRATO*|FOSFATO*|POTASSIO*|SUPERFOSFATO*|NPK|MAP|KCL|ENXOFRE|BORO|SULFATO DE|DOLOMITICO*|CALC AGR|GADO*|BOVINO*|BOI|BOIS|VACA|VACAS|NOVILHO*|NOVILHA*|GARROTE*|TOURO*|TOURINHO*|SUINO*|OVINO*|CAPRINO*|EQUINO*|FENO|SILAGEM|SAL MINERAL|SUPLEMENTO*|EMBRIAO*|EMBRIOES|SEMEN BOVINO|CAROCO DE ALGODAO|SULFATO DE AMONIO|SULFATO DE COBRE|CALCARIO|GESSO AGRICOLA|MICRONUTRIENTE*|BEZERRO*|NOVILHA*|BRINCO PARA GADO|ORDENHA*|CURRAL|COCHO*|BEBEDOURO PARA GADO|FORMIGUICIDA*|ADJUVANTE*|ESPALHANTE"),
+rurS:L("NEMATOIDE*|ANALISE DE SOLO|ANALISE FOLIAR|AGROPECUAR*|AGRICOLA*|CONCRETAGEM|SOLDA*|ESCORAMENTO|PLANO TECNICO|COORDENADAS GEODESICAS|GEORREFERENCIAMENTO|OBRA DE ALVENARIA|ESOCIAL|PGR|PCMSO|VETERINAR*|BOVINOCULTURA|PECUARIA|ZOOTECN*|INSEMINACAO*|LEITEIRA|MASTITE|BEZERRA*"),
+ambP:L("PNEU*|CAMARA DE AR|CAMARAS DE AR|SELANTE PARA PNEU*|PASTILHA*|AMORTECEDOR*|FILTRO*|MANGUEIRA*|RETENTOR*|EMBREAGEM|GRAXA|ALTERNADOR*|RADIADOR*|TURBINA*|FREIO*|SUSPENSAO|PARA CHOQUE|PARA-CHOQUE|PARA-CHOQ|REBITE*|AUTOPECA*|COMBUSTIVEL*|GASOLINA*|DIESEL|ETANOL|OLEO*|LUBRIFICANTE*|BATERIA*|MOTOR*|BOMBA*|CIMENTO|TIJOLO*|BLOCO*|CONCRETO|ARGAMASSA|TINTA*|ESMALTE|TUBO*|FERRO|ACO|METALON|BARRA CHATA|BARRA COBRE|CABO*|TRANSFORMADOR*|CONDENSADORA*|SOLDAS|PECA*|ROLAMENTO*|CORREIA*|ACOPLAMENTO*|LENHA|VACINA*|MEDICAMENTO*|REMEDIO*|MILHO|SORGO|SOJA|PROTETIVO*|RELOGIO*|ARAME*|CERCA*"),
+ambS:L("MANUTENCAO*|REFORMA*|REPARO*|CONSERTO*|LABORATORIAL|ANALISE*|OBRA*"),
+marc:L("VETERINAR*|BOVIN*|SUIN*|EQUIN*|GADO|ANIMAL*|ANIMAIS|TRATOR*|COLHEITADEIRA*|PULVERIZADOR*|PLANTADEIRA*|IMPLEMENTO*|AGRICOLA*|PIVO|IRRIGACAO"),
+pesF:L("AR CONDICIONADO|CELULAR|SMARTPHONE|IPHONE|TELEVISAO|TELEVISOR*|SMART TV|GELADEIRA|FOGAO|MICROONDAS|MICRO ONDAS|JOIA*"),
+rurV:L("OLEO HIDRAULICO|FLUIDO HIDRAULICO|OLEO DE TRANSMISSAO|PNEU AGRICOLA|PNEUS AGRICOLAS|PNEU DE TRATOR|PNEUS DE TRATOR|PECA AGRICOLA|PECAS AGRICOLAS|PECA DE TRATOR|PECAS DE TRATOR|PECA PARA TRATOR|PECAS PARA TRATOR"),
+fert:L("FERTILIZANT*|BIOFERTILIZANTE*|ADUBO*|ADUBACAO|UREIA|CLORETO DE POTASSIO|KCL|SUPERFOSFATO*|SUPER SIMPLES|SUPER TRIPLO|SSP|TSP|MAP|DAP|SULFATO DE AMONIO|SULFATO DE POTASSIO|SULFATO DE MAGNESIO|SULFATO DE ZINCO|SULFATO DE MANGANES|SULFATO DE COBRE|NITRATO*|NPK|CALCARIO*|GESSO AGRICOLA|ORGANOMINERAL*|ORGANO MINERAL|FOLIAR*|MICRONUTRIENTE*|BORO|ZINCO|MANGANES|MOLIBDENIO|CORRETIVO*|CALAGEM|DOLOMITICO*|CALC AGR|MAGNESIO*|FOSFATO*|POTASSIO*|TERMOFOSFATO*|ESTERCO*|COMPOSTO ORGANICO|CAMA DE FRANGO|ENXOFRE"),
+jardim:L("ORQUIDEA*|VASO|VASOS|JARDIM|JARDINAGEM|PLANTAS DE CASA|SUCULENTA*"),
+servT:L("CONSERTO*|MANUTENCAO*|REPARO*|REPARACAO*|REVISAO|SOLDA*|MAO DE OBRA|RECUPERACAO|REFORMA*|RETIFICA*"),
+ecomStream:L("NETFLIX|SPOTIFY|DISNEY*|HBO|PRIME VIDEO|DEEZER|YOUTUBE PREMIUM|STREAMCO|APPLE|GOOGLE PLAY|GOOGLE BRASIL PAGAMENTOS"),
+maqMarca:L("NEW HOLLAND|VOLVO|JOHN DEERE|CASE IH|MASSEY FERGUSON|VALTRA|CATERPILLAR|JCB|KOMATSU|CLAAS|JACTO"),
+maqAcess:L("TAPETE*|BANCO|BANCOS|ASSENTO*|ESTOFAMENTO*|PECA|PECAS|FILTRO*|CORREIA*|ROLAMENTO*|MANGUEIRA*|VIDRO*|ELEMENTO FILTRANTE|KIT REPARO|BICO|BICOS|ENGRENAGEM*|RETENTOR*"),
+maqR:L("TRATOR*|COLHEITADEIRA*|IMPLEMENTO*|PIVO|IRRIGACAO|ORDENHA*|ORDENHADEIRA*|PULVERIZADOR*|PLANTADEIRA*|ENSILADEIRA*|ADUBADORA*|MAQUINA AGRICOLA|MAQUINAS AGRICOLAS"),
+ecom:L("AMAZON|SHOPEE|SHEIN|MAGAZINE LUIZA|MAGALU|NETSHOES|RENNER|RIACHUELO|NETFLIX|SPOTIFY|APPLE|GOOGLE PLAY|GOOGLE BRASIL PAGAMENTOS|STREAMCO|MERCADO LIVRE|MERCADOLIVRE|ALIEXPRESS|AMERICANAS|CASAS BAHIA|DAFITI|KABUM|NUVEMSHOP|CENTAURO|ZATTINI|ELO7|SHOPTIME|ECOMMERCE|E COMMERCE|LOJA VIRTUAL|MARKETPLACE|DISNEY*|HBO|PRIME VIDEO|DEEZER|YOUTUBE PREMIUM"),
+assin:L("ASSINATURA*|STREAMING|CLUBE|MENSALIDADE*"),
+emitMaq:L("MAQUINA*|FERRAMENT*|EQUIPAMENTO*|AUTOPECA*|PECAS|MECANICA|TRATOR*|IMPLEMENT*|LEITE|ORDENHA*|RETIFICA*"),
+ambPes:L("CAMISA*|PRATO*|COPO*|BOLSA*"),
+pesH:L("PROCEDIMENTO ESTETICO|PROCEDIMENTOS ESTETICOS|ESTETICA|ESTETICO|DERMATOLOG*|WALT DISNEY|DISNEY*|JOIA|JOIAS|JOALHERIA*|VEICULO DE PASSEIO|AUTOMOVEL DE PASSEIO|CARRO DE PASSEIO|ASSOCIACAO RECREATIVA|CABELEIREIR*|CABELO*|SALAO DE BELEZA|BARBEARIA*|MANICURE*|CLUBE*|COUNTRY CLUB|CREATINA*|WHEY*|BCAA|TREINAMENTO*|CAPACITACAO|PALESTRA*|EXAMES LABORATORIAIS|ANALISES CLINICAS|PESQUISAS CLINICAS|CLINICA MEDICA|DESPESA MEDICA|MEDICO|MEDICA|MEDICOS|MEDICAS|HOSPITAL*|HOSPITALAR|FISIOTERAPIA|NUTRICIONISTA|DENTISTA|ODONTOLOGIA|DROGASIL|DROGARIA*|FARMACIA*|UNIMED|ADMINISTRADORA DE IMOVEIS|ADMINISTRACAO DE IMOVEIS|IMOBILIARIA*|INFORMATICA|COMPUTADOR*|NOTEBOOK*|IMPRESSORA*|TONER|CARTUCHO*|SOFTWARE|LICENCA DE USO"),
+leilao:L("LEILAO|LEILOES|LEILOEIRO*|LEILOEIRA*"),
+soft:L("LICENCA DE USO|SOFTWARE|SISTEMA DE GESTAO|ERP"),
+emitAgro:L("AGRO*|AGRIC*|AGRONOM*|AGRIBUSINESS|PECUARIA|VETERINAR*|SEMENTES|RURAL"),
+graos:L("SOJA EM GRAOS|MILHO EM GRAOS|SORGO EM GRAOS"),
+ncmRural:["2510","2521","2522","0102","2302","2303","2304","2308","1201","1005","401161","401169","843290","843390","843490","843690","3808","3101","3102","3103","3104","3105","2309","2306","1214","0511","8432","8434","8436","8701"],
+cfopFrete:new Set([...rng(5351,5359),...rng(6351,6359)]),
+cfopRem:new Set([...rng(5901,5917),"5922","5923",...rng(6901,6917),"6922","6923"])};
+const SOL={VERDE:"SIM",AMARELO:"NÃO",VERMELHO:"NÃO",AZUL:"NÃO",LARANJA:"VERIFICAR"};
+const mk=(c,m,s,pr,core)=>({c,s:s||SOL[c],m,pr:!!pr,core:!!core});
+
+/* ---------- produtor e endereço ---------- */
+function eh(P,nome,doc){const a=D(P.doc),b=D(doc);if(a&&b)return a===b;
+ const n=N(P.nome),x=N(nome);if(n.length>=5&&x)return n===x||n.includes(x)||x.includes(n);return null}
+function tipoEnd(E,e){if(!e)return"SEM_INFO";const blob=N([e.logradouro,e.numero,e.complemento,e.bairro,e.municipio].join(" ")),cep=D(e.cep);
+ if(!blob&&!cep)return"SEM_ENDERECO";
+ const p=!!hit(E.rp,blob)||(cep&&E.cp.includes(cep)),f=!!hit(E.rf,blob)||(cep&&E.cf.includes(cep));
+ return p&&f?"CONFLITO":p?"PESSOAL":f?"FAZENDA":"OUTRO"}
+
+/* ---------- classificação ---------- */
+function frete(row,P,doc){const t=doc&&doc.tomador,te=t?eh(P,t.nome,t.doc):null,de=eh(P,row.destinatario,row.cpf);
+ if(te)return mk("AZUL","Frete: o produtor é o TOMADOR (XML do CTe) – verificar tomador/pagamento.","VERIFICAR");
+ if(de)return mk("AZUL","Frete: destinatário é o produtor – verificar tomador."+(t?" Tomador no XML: "+t.nome+".":" XML do CTe não disponível para ver o tomador."),"VERIFICAR");
+ if(de===false||te===false)return mk("AZUL","Frete: "+(te===false?"destinatário e tomador são terceiros":"destinatário é terceiro")+". Em regra não solicitar.","NÃO");
+ return mk("AZUL","Frete: produtor não configurado – verificar tomador.","VERIFICAR")}
+function cls1(tipo,nat,prod,cfop,row,P,doc){
+ if(tipo==="cte"||R.cfopFrete.has(cfop)||(tipo==="nfse"&&hit(R.freteN,nat)))return frete(row,P,doc);
+ let t=hit(R.remN,nat);
+ if(t)return mk("AMARELO","Operação de remessa/retorno/similar (natureza: "+nat.slice(0,70)+"; termo: "+t+").");
+ if(R.cfopRem.has(cfop)){if(/(?<![A-Z0-9])VENDA/.test(N(nat)))return mk("LARANJA","Divergência: CFOP "+cfop+" é de remessa, mas a natureza indica venda ("+nat.slice(0,50)+").");
+  return mk("AMARELO","CFOP de remessa/retorno ("+cfop+"); natureza: "+nat.slice(0,60)+".")}
+ const ts=prod+" | "+nat;
+ const pf=hit(R.pesF,ts);if(pf)return mk("VERMELHO","Produto de uso pessoal ou doméstico (termo: "+pf+").");
+ const emt=String(row.emitente||""),tse=ts+" | "+emt;
+ const ncmR=R.ncmRural.find(p=>String(row.ncm||"").startsWith(p)),
+  npk=/(?<!\d)\d{1,2}(,\d)?-\d{1,2}(,\d)?-\d{1,2}(,\d)?(?!\d)/.test(ts)?"formulação NPK":null;
+ const fe=hit(R.fert,ts)||(/^310[1-5]/.test(String(row.ncm||""))?"NCM "+String(row.ncm).slice(0,4):null)||npk;
+ if(fe){const jd=hit(R.jardim,ts);
+  if(jd)return mk("VERMELHO","Adubo de jardinagem doméstica (termo: "+jd+").");
+  return mk("VERDE","Fertilizante, adubo ou corretivo (termo: "+fe+"). "+(prod||nat).slice(0,60)+".",null,false,true)}
+ if(hit(R.maqAcess,ts)&&hit(R.maqMarca,tse))return mk("VERDE","Peça/acessório de maquinário agrícola/pesado ("+(hit(R.maqMarca,tse)||"").toLowerCase()+"): "+(prod||nat).slice(0,60)+".");
+ const ph=hit(R.pesH,tse);
+ if(ph&&!hit(R.pesX,tse)&&!hit(R.emitAgro,emt)&&(hit(R.rurP,prod)||ncmR)&&!hit(R.ambPes,ph))return mk("LARANJA","Divergência: termo pessoal ('"+ph.toLowerCase()+"') e item rural ('"+(hit(R.rurP,prod)||"NCM "+ncmR)+"') na mesma nota – confirmar o que é cada item.");
+ if(ph&&!hit(R.pesX,tse)&&!hit(R.emitAgro,emt)&&!hit(R.rurP,prod)&&!ncmR)return mk("VERMELHO","Despesa pessoal, nunca rural (termo: "+ph.toLowerCase()+"). "+(prod||nat).slice(0,60)+".");
+ const le=hit(R.leilao,tse);
+ if(le)return mk("VERDE","Serviço de leilão ("+le.toLowerCase()+"): atividade rural. "+(prod||nat).slice(0,60)+".");
+ const sv=hit(R.servT,ts),mq=hit(R.maqR,ts);
+ if(sv&&mq)return mk("VERDE","Serviço rural: "+sv.toLowerCase()+" em "+mq.toLowerCase()+". "+(prod||nat).slice(0,60)+".");
+ let pes=hit(R.pesP,prod)||hit(R.pesS,ts);if(pes&&hit(R.pesX,ts))pes=null;
+ if(pes&&/BORRACHA|LONA|INDUSTRIAL|HIDRAULIC/.test(N(prod)))pes=null;
+ if(pes&&hit(R.ambPes,pes)&&(hit(R.emitAgro,row.emitente)||hit(R.emitMaq,row.emitente)||hit(R.maqR,ts)))pes=null;
+ const core=hit(R.rurP,prod)||(ncmR?"NCM "+ncmR:null)||npk,
+  rur=core||hit(R.rurS,ts);
+ const ecom=hit(R.ecom,row.emitente),asn=hit(R.assin,ts),
+  ieR=!!(P&&P.usaIE&&P.ies&&P.ies.has(nIE((doc&&doc.ieDest)||row.ie_dest)));
+ if((ecom||(asn&&!hit(R.soft,ts)))&&!core&&!ieR&&!hit(R.emitAgro,row.emitente)){
+  if(rur)return mk("LARANJA","Divergência: compra em e-commerce ou assinatura ("+(ecom||asn).toLowerCase()+") com termo rural ('"+rur+"').");
+  if(pes||asn||hit(R.ecomStream,row.emitente))return mk("VERMELHO","Compra em e-commerce ou assinatura ("+(ecom||asn||"streaming").toLowerCase()+") – uso pessoal"+(pes?" (produto: "+pes.toLowerCase()+")":"")+".");
+  return mk("LARANJA","E-commerce ("+(ecom||"").toLowerCase()+"): produto sem finalidade identificada ("+(prod||nat).slice(0,60)+") – confirmar se é rural ou pessoal.")}
+ if(pes&&rur)return mk("LARANJA","Divergência: termos pessoais ('"+pes+"') e rurais ('"+rur+"') na mesma nota.");
+ if(pes)return mk("VERMELHO","Produto/serviço de uso pessoal ou doméstico (termo: "+pes+").");
+ if(rur)return mk("VERDE","Relacionado à atividade rural (termo: "+rur+"). "+(prod||nat).slice(0,60)+"."+(tipo==="nfse"&&!core?" Confirmar vínculo com a atividade.":""),null,false,!!core);
+ const veh=hit(R.rurV,ts);
+ if(veh)return mk("VERDE","Peça ou insumo agrícola (termo: "+veh+"). "+(prod||nat).slice(0,60)+".");
+ t=hit(R.graos,prod);
+ if(t){if(N(nat).includes("COMPRA"))return mk("VERDE","Compra de "+t.toLowerCase()+" – verificar integração ao custo da atividade.");
+  return mk("LARANJA","Movimentação de "+t.toLowerCase()+" (natureza: "+nat.slice(0,60)+") – verificar se é compra, remessa ou simples faturamento.")}
+ const amb=hit(R.ambP,prod)||hit(R.ambS,ts);
+ if(amb){const mc=hit(R.marc,prod+" "+nat);
+  if(mc)return mk("VERDE","Item de uso misto ('"+amb+"') com indício rural ('"+mc+"'). "+prod.slice(0,60)+".");
+  return mk("LARANJA","Uso misto ('"+amb+"') sem indício claro de finalidade rural: "+(prod||nat).slice(0,70)+".",null,true)}
+ if(tipo==="nfse")return mk("LARANJA","Serviço NFSe – finalidade não clara. "+nat.slice(0,80),null,true);
+ if(prod.length>3)return mk("LARANJA","Descrição insuficiente ou uso misto: "+prod.slice(0,70),null,true);
+ return mk("LARANJA","Informações insuficientes. Natureza: "+nat.slice(0,70),null,true)}
+function classificar(row,P,doc,cancXml){
+ const tp=String(row.tipo||"").toLowerCase(),cf=D(row.cfop).slice(0,4),pr0=String(row.produto||"");
+ let r=cls1(tp,String(row.natureza||""),pr0,cf,row,P,doc);
+ const seg=pr0.split(/\s*(?:;|\n|\|\|)\s*/).filter(x=>x.length>2);
+ if(seg.length>1&&(r.c==="VERDE"||r.c==="VERMELHO")){const rs=seg.map(x=>cls1(tp,String(row.natureza||""),x,cf,row,P,doc).c);
+  if(rs.includes("VERDE")&&rs.includes("VERMELHO"))r=mk("LARANJA","Divergência: nota com itens rurais e pessoais ("+seg.length+" itens) – separar/confirmar cada item.")}
+ const st=String(row.status||"");
+ if(hit(R.canc,st)||cancXml){r.s="NÃO";r.conf=false;r.m="NOTA CANCELADA/DENEGADA ("+(hit(R.canc,st)?"Status '"+st+"'":"evento de cancelamento no XML")+") – não escriturar. "+r.m}
+ return r}
+function aplicaEnd(r,te,orig,addr,pv){const ref=addr?" Endereço ("+orig+"): "+addr.slice(0,80):"";
+ if(r.c==="VERDE"){
+  if(te==="PESSOAL"&&r.core){r.m+=" Endereço do "+orig+" é residencial, mas o produto é essencialmente rural."+ref;return r}
+  if(te==="PESSOAL")return mk("VERMELHO","Endereço do "+orig+" é RESIDENCIAL – não é despesa da propriedade (era rural: "+r.m+")."+ref);
+  if(te==="FAZENDA")r.m+=" Endereço do "+orig+" é a propriedade rural."+ref;
+  else if(te!=="SEM_INFO"&&!pv.ie&&!pv.nome)r.m+=" Sem confirmação de endereço da propriedade no XML ("+te+"); mantido pelo produto."+ref;
+  return r}
+ if(r.c==="LARANJA"){
+  if(te==="PESSOAL"){r.m+=" Atenção: endereço do "+orig+" é residencial."+ref;return r}
+  if(r.pr){const ev=[];
+   if(te==="FAZENDA")ev.push("endereço do "+orig+" é a propriedade rural");
+   if(pv.nome)ev.push("nome do destinatário indica a propriedade rural");
+   if(pv.ie)ev.push("IE do produtor rural consta na nota");
+   if(pv.emit)ev.push("emitente do ramo agropecuário ("+pv.emit.toLowerCase()+")");
+   if(ev.length)return mk("VERDE","Rural: "+ev.join("; ")+". "+r.m+(te==="FAZENDA"?ref:""))}
+  else if(te==="FAZENDA")r.m+=" Endereço do "+orig+" é a propriedade rural."+ref}
+ return r}
+
+/* ---------- planilha ---------- */
+const CAMPOS=["ncm","cfop","produto","chave","escrituracao","numero","tipo","status","emissao","cnpj","ie_emit","emitente","valor","destinatario","cpf","natureza","ie_dest"];
+const EX={ncm:["ncm"],cfop:["cfop"],produto:["produto","descricao","descricao do produto","xprod"],chave:["chave","chave de acesso","chave acesso"],escrituracao:["escrituracao"],
+numero:["numero","num","n","numero nota","numero da nota"],tipo:["tipo","tipo documento","modelo"],status:["status","situacao"],
+emissao:["data de emissao","data emissao","emissao","dh emissao","dt emissao","data"],cnpj:["cnpj","cnpj emitente"],ie_emit:["ie emitente","ie emit","inscricao estadual emitente"],
+emitente:["emitente","razao social emitente","razao social","nome emitente"],valor:["valor","valor total","valor nota","vnf"],destinatario:["destinatario","nome destinatario"],
+cpf:["cpf","cpf destinatario","cpf/cnpj destinatario"],natureza:["natureza","natureza da operacao","natop"],ie_dest:["ie destinatario","ie dest","inscricao estadual destinatario"]};
+const PF={produto:"produto",chave:"chave",natureza:"natureza",emissao:"data",valor:"valor",destinatario:"destinat",emitente:"emitente",escrituracao:"escritur",numero:"numero"};
+const hn=x=>N(x).toLowerCase().replace(/[^a-z0-9/]+/g," ").trim();
+function colunas(cab){const hs=cab.map(hn),cols={},us=new Set();CAMPOS.forEach(c=>cols[c]=null);
+ CAMPOS.forEach(c=>{const i=hs.findIndex((h,k)=>!us.has(k)&&EX[c].includes(h));if(i>=0){cols[c]=i;us.add(i)}});
+ Object.entries(PF).forEach(([c,p])=>{if(cols[c]===null){const i=hs.findIndex((h,k)=>!us.has(k)&&h.startsWith(p)&&!h.startsWith("ie "));if(i>=0){cols[c]=i;us.add(i)}}});
+ return cols}
+const iso=(y,m,d)=>y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+function paraData(v){if(v instanceof Date&&!isNaN(v)){const d=new Date(v.getTime()+12*36e5);return iso(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
+ const s=String(v??"").trim();let m=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(s);if(m)return iso(m[3],m[2],m[1]);
+ m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);return m?iso(m[1],m[2],m[3]):null}
+const txt=v=>v===null||v===undefined||v===""?null:(typeof v==="number"&&Number.isInteger(v)?String(v):String(v).trim());
+const num=v=>{if(typeof v==="number"||v===null||v==="")return v;const s=String(v).replace(/R\$|\s/g,"");
+ const n=s.includes(",")?parseFloat(s.replace(/\./g,"").replace(",",".")):parseFloat(s);return isNaN(n)?v:n};
+function lerPlanilha(buf){const wb=XLSX.read(buf,{type:"array",cellDates:true}),av=[];
+ for(const nome of wb.SheetNames){const lin=XLSX.utils.sheet_to_json(wb.Sheets[nome],{header:1,raw:true,defval:null});
+  for(let i=0;i<Math.min(10,lin.length);i++){const cols=colunas(lin[i]);if(Object.values(cols).filter(x=>x!==null).length>=4){
+   if(cols.produto===null&&cols.natureza===null)throw new Error("Sem colunas de Produto/Natureza.");
+   const falta=["chave","tipo","natureza","produto","cfop","destinatario"].filter(c=>cols[c]===null);
+   if(falta.length)av.push("Colunas não detectadas: "+falta.join(", "));
+   if(cols.emissao===null)av.push("Planilha sem coluna de data de emissão: a data virá do XML (notas sem XML ficam sem data).");
+   const rows=[];
+   for(const l of lin.slice(i+1)){if(!l||!l.some(v=>v!==null&&v!==""))continue;const r={};CAMPOS.forEach(c=>r[c]=cols[c]===null?null:l[cols[c]]);
+    if(["chave","numero","produto","natureza"].every(c=>r[c]===null||r[c]===""))continue;
+    if(typeof r.chave==="number"&&!Number.isInteger(r.chave)||(typeof r.chave==="number"&&String(r.chave).length>15))av.push("Chave numérica (perda de precisão provável) na nota "+r.numero);
+    ["ncm","cfop","chave","escrituracao","numero","tipo","status","cnpj","ie_emit","cpf","ie_dest"].forEach(c=>r[c]=txt(r[c]));
+    r.valor=num(r.valor);r.emissao=paraData(r.emissao);rows.push(r)}
+   return{rows,av}}}}
+ throw new Error("Não encontrei o cabeçalho do Monitor Fiscal (colunas Chave, Tipo, Natureza, Produto…).")}
+
+/* ---------- XML ---------- */
+const fixMoji=t=>{if(!/[ÃÂ][\u0080-\u00BF]/.test(t))return t;try{return decodeURIComponent(escape(t))}catch(e){return t}};
+const fi=(el,n)=>el?el.getElementsByTagNameNS("*",n)[0]||null:null;
+const tx=(el,n)=>{const e=fi(el,n);return e?(e.textContent||"").trim():""};
+const endr=el=>el?{logradouro:tx(el,"xLgr"),numero:tx(el,"nro"),complemento:tx(el,"xCpl"),bairro:tx(el,"xBairro"),municipio:tx(el,"xMun"),cep:tx(el,"CEP")}:null;
+const TOMA3={"0":["rem","enderReme"],"1":["exped","enderExped"],"2":["receb","enderReceb"],"3":["dest","enderDest"]};
+function indexar(itens){const idx={docs:new Map(),canc:new Set(),dup:[],err:[],ign:[],usados:new Set()};
+ for(const[nome,conteudo]of itens){const dom=new DOMParser().parseFromString(conteudo,"application/xml");
+  if(dom.getElementsByTagName("parsererror").length){idx.err.push(nome);continue}
+  const ev=fi(dom,"infEvento");
+  if(ev){if(tx(ev,"tpEvento")==="110111"){const c=D(tx(ev,"chNFe")||tx(ev,"chCTe"));if(c)idx.canc.add(c)}continue}
+  let doc=null;const nf=fi(dom,"infNFe"),ct=fi(dom,"infCte");
+  if(nf&&!ct){const dest=fi(nf,"dest"),ent=fi(nf,"entrega"),ide=fi(nf,"ide");
+   doc={chave:D((nf.getAttribute("Id")||"").replace("NFe","")),tipo:"nfe",data:paraData(tx(ide,"dhEmi")||tx(ide,"dEmi")),
+    endDest:endr(fi(dest,"enderDest")),endEnt:ent&&tx(ent,"xLgr")?endr(ent):null,tomador:null,ieDest:tx(dest,"IE")}}
+  else if(fi(dom,"infNFSe")){const ns=fi(dom,"infNFSe"),tm=fi(ns,"toma"),e=tm?fi(tm,"end"):null;
+   doc={chave:D((ns.getAttribute("Id")||"").replace(/^NFS/,"")),tipo:"nfse",data:paraData(tx(ns,"dhEmi")),
+    endDest:e?{logradouro:tx(e,"xLgr"),numero:tx(e,"nro"),complemento:tx(e,"xCpl"),bairro:tx(e,"xBairro"),municipio:"",cep:tx(e,"CEP")}:null,endEnt:null,tomador:null,ieDest:"",desc:fixMoji(tx(ns,"xDescServ"))}}
+  else if(ct){const ide=fi(ct,"ide"),t3=fi(ide,"toma3"),t4=fi(ide,"toma4");let tom=null,end=null;
+   if(t3){const[p,te]=TOMA3[tx(t3,"toma")]||[];const pe=p?fi(ct,p):null;if(pe){tom={nome:tx(pe,"xNome"),doc:tx(pe,"CNPJ")||tx(pe,"CPF")};end=endr(fi(pe,te))}}
+   else if(t4){tom={nome:tx(t4,"xNome"),doc:tx(t4,"CNPJ")||tx(t4,"CPF")};end=endr(fi(t4,"enderToma"))}
+   doc={chave:D((ct.getAttribute("Id")||"").replace("CTe","")),tipo:"cte",data:paraData(tx(ide,"dhEmi")),endDest:end,endEnt:null,tomador:tom,ieDest:""}}
+  if(!doc||doc.chave.length<44){idx.ign.push(nome);continue}
+  if(idx.docs.has(doc.chave)){idx.dup.push(nome);continue}
+  idx.docs.set(doc.chave,doc)}
+ return idx}
+async function lerXmls(files){const out=[];
+ for(const f of files){if(/\.zip$/i.test(f.name)){const z=await JSZip.loadAsync(await f.arrayBuffer());
+   for(const e of Object.values(z.files)){if(!e.dir&&/\.xml$/i.test(e.name))out.push([e.name.split("/").pop(),await e.async("string")])}}
+  else out.push([f.name,await f.text()])}
+ return out}
+
+/* ---------- pipeline ---------- */
+const nIE=s=>D(s).replace(/^0+/,"");
+function processar(rows,itens,P,E){const idx=itens.length?indexar(itens):{docs:new Map(),canc:new Set(),dup:[],err:[],ign:[],usados:new Set()};
+ const g={VERDE:[],AMARELO:[],VERMELHO:[],AZUL:[],LARANJA:[]},st={},semXml=[];let reb=0,pro=0;
+ for(const row of rows){const ch=D(row.chave),doc=idx.docs.get(ch);
+  if(doc)idx.usados.add(ch);else if(itens.length)semXml.push(row.chave||row.numero);
+  const rc=doc&&doc.desc&&!N(row.natureza).includes(N(doc.desc).slice(0,30))?{...row,natureza:(row.natureza||"")+" | "+doc.desc}:row;
+  let r=classificar(rc,P,doc,idx.canc.has(ch));const antes=r.c;
+  let end=null,orig="destinatário";if(doc&&doc.tipo!=="cte"){end=doc.endEnt||doc.endDest;orig=doc.endEnt?"entrega":doc.tipo==="nfse"?"tomador":"destinatário"}
+  const te=doc&&doc.tipo!=="cte"?tipoEnd(E,end):"SEM_INFO",addr=end?Object.values(end).filter(Boolean).join(" | "):"";
+  const ieN=nIE((doc&&doc.ieDest)||row.ie_dest);
+  const pv={ie:!!(P.usaIE&&ieN&&P.ies.has(ieN)),nome:!!hit(E.rf,row.destinatario)&&!hit(E.rp,row.destinatario),emit:hit(R.emitAgro,row.emitente)};
+  if(itens.length&&doc)st[te]=(st[te]||0)+1;
+  r=aplicaEnd(r,te,orig,addr,pv);if(antes==="VERDE"&&r.c==="VERMELHO")reb++;if(antes==="LARANJA"&&r.c==="VERDE")pro++
+  g[r.c].push({...row,data:row.emissao||(doc&&doc.data)||null,classif:r.c,solicitar:r.s,motivo:r.m})}
+ Object.values(g).forEach(l=>l.sort((a,b)=>(b.data||"").localeCompare(a.data||"")));
+ return{g,rel:{total:rows.length,st,reb,pro,semXml,idx,sem:Object.values(g).flat().filter(r=>!r.data).length}}}
+
+/* ---------- saída Excel ---------- */
+const ABAS=[["1_Solicitar_Cliente","VERDE"],["2_Remessa","AMARELO"],["3_Despesa_Pessoal","VERMELHO"],["4_Frete","AZUL"],["5_Duvida","LARANJA"]];
+const COR={VERDE:"C6EFCE",AMARELO:"FFEB9C",VERMELHO:"FFC7CE",AZUL:"BDD7EE",LARANJA:"FCE4D6"},COF={VERDE:"006100",AMARELO:"9C5700",VERMELHO:"9C0006",AZUL:"1F4E79",LARANJA:"C65911"};
+const COLS=[["Data de Emissão","data",13],["CFOP","cfop",8],["Produto","produto",38],["Chave","chave",46],["Número","numero",10],["Tipo","tipo",8],["CNPJ","cnpj",18],["IE Emitente","ie_emit",15],["Emitente","emitente",32],["Valor","valor",14],["Destinatário","destinatario",28],["CPF","cpf",15],["Natureza","natureza",32],["Motivo / Observação","motivo",70],["Classificação","classif",14],["Solicitar","solicitar",12]];
+const TXT=new Set(["cfop","chave","numero","cnpj","ie_emit","cpf"]),WRAP=new Set(["produto","emitente","destinatario","natureza","motivo"]),CTR=new Set(["data","cfop","numero","tipo","classif","solicitar"]);
+const BRD=()=>{const l={style:"thin",color:{argb:"FF9AA5A0"}};return{top:l,left:l,bottom:l,right:l}};
+async function gerarXlsx(g){const wb=new ExcelJS.Workbook();
+ for(const[nome,c]of ABAS){const ws=wb.addWorksheet(nome),lista=g[c];
+  ws.columns=COLS.map(x=>({width:x[2]}));
+  const h=ws.addRow(COLS.map(x=>x[0]));h.height=30;
+  h.eachCell(cell=>{cell.font={name:"Calibri",size:10,bold:true,color:{argb:"FFFFFFFF"}};cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF1F4E79"}};cell.alignment={horizontal:"center",vertical:"middle",wrapText:true};cell.border=BRD()});
+  for(const reg of lista){const row=ws.addRow(COLS.map(([,k])=>{const v=reg[k];if(k==="data"&&v){const[y,m,d]=v.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))}return v===undefined?null:v}));
+   row.height=20;
+   row.eachCell({includeEmpty:true},(cell,n)=>{const k=COLS[n-1][1];cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF"+COR[c]}};cell.border=BRD();
+    const dest=k==="classif"||k==="solicitar";cell.font={name:"Calibri",size:10,bold:dest,color:{argb:"FF"+(dest?COF[c]:"000000")}};
+    if(k==="data")cell.numFmt="DD/MM/YYYY";else if(k==="valor"&&typeof cell.value==="number")cell.numFmt="#,##0.00";else if(TXT.has(k))cell.numFmt="@";
+    cell.alignment={vertical:"middle",wrapText:WRAP.has(k),horizontal:CTR.has(k)?"center":k==="valor"?"right":"left"}})}
+  ws.views=[{state:"frozen",ySplit:1}];ws.autoFilter={from:{row:1,column:1},to:{row:Math.max(1,lista.length+1),column:COLS.length}};
+  ws.pageSetup={orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0}}
+ return new Blob([await wb.xlsx.writeBuffer()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
+
+/* ---------- interface ---------- */
+const $=id=>document.getElementById(id),out=$("out");let blob=null;
+const ICO={VERDE:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>',
+AMARELO:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>',
+VERMELHO:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>',
+AZUL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>',
+LARANJA:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 114 1.8c-.9.7-1.5 1.1-1.5 2.2M12 17h.01"/></svg>'};
+const ROT={VERDE:"Solicitar ao cliente",AMARELO:"Remessa",VERMELHO:"Despesa pessoal",AZUL:"Frete",LARANJA:"Dúvida"};
+const fmt=n=>n<1024?n+" B":n<1048576?Math.round(n/1024)+" KB":(n/1048576).toFixed(1)+" MB";
+function rotulo(id){const inp=$(id),f=[...inp.files],z=inp.closest(".drop"),t=z.querySelector(".drop-main"),s=z.querySelector(".drop-sub");
+ z.classList.toggle("has",f.length>0);
+ if(!f.length){t.textContent=z.dataset.vazio;s.textContent=z.dataset.dica;return}
+ t.textContent=f.length===1?f[0].name:f.length+" arquivos selecionados";
+ s.textContent=(f.length===1?fmt(f[0].size):fmt(f.reduce((a,x)=>a+x.size,0))+" no total")+" · clique para trocar"}
+const prontos=()=>{$("go").disabled=!$("fPlan").files.length};
+["fPlan","fXml"].forEach(id=>{$(id).addEventListener("change",()=>{rotulo(id);prontos()})});
+document.querySelectorAll(".drop").forEach(z=>{["dragenter","dragover"].forEach(e=>z.addEventListener(e,()=>z.classList.add("over")));["dragleave","drop"].forEach(e=>z.addEventListener(e,()=>z.classList.remove("over")))});
+function lst(a){return a.slice(0,10).join(", ")+(a.length>10?" …":"")}
+$("go").onclick=async()=>{out.replaceChildren();const w=document.createElement("p");w.className="working";w.innerHTML='<i class="spin"></i>Analisando as notas…';out.append(w);blob=null;await new Promise(r=>setTimeout(r,40));
+ try{
+  const{rows,av}=lerPlanilha(await $("fPlan").files[0].arrayBuffer()),itens=await lerXmls([...$("fXml").files]);
+  const gen={fazenda:["FAZENDA*","FAZ","FZ","SITIO","CHACARA","ZONA RURAL","AREA RURAL","RURAL","GLEBA","ASSENTAMENTO"],pessoal:["APARTAMENTO","APTO","CONDOMINIO","EDIFICIO","RESIDENCIAL"]};
+  const lf=lista($("eFaz").value),lp=lista($("ePes").value);
+  const E={rf:RX([...gen.fazenda,...lf]),rp:RX([...gen.pessoal,...lp]),cf:lista($("cFaz").value).map(D),cp:lista($("cPes").value).map(D)};
+  const P={nome:$("pNome").value,doc:$("pDoc").value,usaIE:$("usaIE").checked,ies:new Set(lista($("iProd").value).map(nIE).filter(Boolean))};
+  let prodAuto=null;
+  if(!P.doc&&!P.nome){const ct={},nm={};rows.forEach(r=>{const d=D(r.cpf);if(d.length>=11){ct[d]=(ct[d]||0)+1;(nm[d]=nm[d]||{})[r.destinatario]=(nm[d][r.destinatario]||0)+1}});
+   const top=Object.entries(ct).sort((a,b)=>b[1]-a[1])[0];
+   if(top&&top[1]>=rows.length*0.5){P.doc=top[0];const ns=Object.entries(nm[top[0]]).sort((a,b)=>b[1]-a[1]);P.nome=String(ns[0]&&ns[0][0]||"");prodAuto=P.nome+" ("+top[0]+")"}}
+  let auto=[];
+  if(!P.ies.size&&(P.doc||P.nome)){const ct={};rows.forEach(r=>{const n=nIE(r.ie_dest);if(n&&eh(P,r.destinatario,r.cpf)===true)ct[n]=(ct[n]||0)+1});
+   auto=Object.entries(ct).filter(([,c])=>c>=3).sort((a,b)=>b[1]-a[1]).map(([k])=>k);auto.forEach(k=>P.ies.add(k))}
+  const{g,rel}=processar(rows,itens,P,E);blob=await gerarXlsx(g);
+  out.textContent="";
+  const chips=document.createElement("div");chips.className="stats";
+  ABAS.forEach(([nome,c])=>{const d=document.createElement("div");d.className="stat";d.dataset.c=c.toLowerCase();d.innerHTML=ICO[c];const n=document.createElement("strong");n.textContent=g[c].length.toLocaleString("pt-BR");const s=document.createElement("span");s.textContent=ROT[c];const u=document.createElement("small");u.textContent="Solicitar: "+SOL[c];d.append(n,s,u);chips.append(d)});
+  const x=rel.idx,L2=["Notas na planilha: "+rel.total];
+  if(prodAuto)L2.push("Produtor identificado pela planilha (campos em branco): "+prodAuto+" – confira.");
+  else if(!P.doc&&!P.nome)L2.push("AVISO: produtor não informado nem identificado – fretes ficam em VERIFICAR e a IE não é usada.");
+  if(!itens.length)L2.push("AVISO: nenhum XML carregado – endereço e tomador do frete não foram conferidos, então mais notas ficam em dúvida. Envie os ZIPs de XML para um resultado melhor.");
+  L2.push("IE do produtor usada como prova: "+(P.usaIE?(P.ies.size?[...P.ies].join(", ")+(auto.length?" (detectada na planilha)":""):"nenhuma encontrada – informe no campo acima"):"desligada"));
+  if(itens.length){L2.push("XMLs indexados: "+x.docs.size+" | não usados: "+(x.docs.size-x.usados.size)+" | cancelamentos: "+x.canc.size);
+   L2.push("Endereços: "+JSON.stringify(rel.st)+" | rebaixadas p/ pessoal: "+rel.reb);
+   if(x.err.length)L2.push("XMLs ilegíveis ("+x.err.length+"): "+lst(x.err));
+   if(x.dup.length)L2.push("XMLs duplicados ("+x.dup.length+"): "+lst(x.dup));
+   if(x.ign.length)L2.push("XMLs sem chave de acesso (NFSe/outros) ("+x.ign.length+"): "+lst(x.ign));
+   if(rel.semXml.length)L2.push("Notas da planilha SEM XML ("+rel.semXml.length+"): "+lst(rel.semXml))}
+  L2.push("Dúvidas confirmadas como rurais (endereço, nome da fazenda, IE do produtor ou emitente agropecuário): "+rel.pro);
+  if(rel.sem)L2.push("Notas sem data de emissão: "+rel.sem);
+  av.forEach(a=>L2.push("AVISO: "+a));
+  const avisos=L2.filter(l=>l.startsWith("AVISO")),infos=L2.filter(l=>!l.startsWith("AVISO"));
+  const pre=document.createElement("div");pre.className="result-detail";
+  if(avisos.length){const ul=document.createElement("ul");ul.className="notice";avisos.forEach(a=>{const li=document.createElement("li");li.textContent=a.replace(/^AVISO:\s*/,"");ul.append(li)});pre.append(ul)}
+  const dt=document.createElement("details");dt.open=true;const sm=document.createElement("summary");sm.textContent="Resumo da análise";const il=document.createElement("ul");il.className="info";infos.forEach(a=>{const li=document.createElement("li");li.textContent=a;il.append(li)});dt.append(sm,il);pre.append(dt);
+  const b=document.createElement("button");b.className="btn big";b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span>Baixar Excel</span>';
+  const msg=document.createElement("p");msg.className="note";
+  b.onclick=async()=>{const F="livro_caixa_analise.xlsx";msg.textContent="";let ok=false;
+   try{const dl=window.claude&&await claude.use("downloads");if(dl){await dl.save({filename:F,data:blob});ok=true}}catch(e){if(e&&e.code==="declined"){msg.textContent="Download cancelado.";return}}
+   if(!ok){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=F;document.body.append(a);a.click();a.remove();
+    msg.textContent="Se o arquivo não baixar, ";const l=document.createElement("a");l.href=u;l.download=F;l.textContent="clique aqui para baixar o Excel";l.style.color="var(--ac)";msg.append(l)}};
+  const hd=document.createElement("h2");hd.className="res-title";hd.textContent="Resultado: "+rel.total.toLocaleString("pt-BR")+" notas analisadas";out.append(hd,chips,b,msg,pre)
+ }catch(e){out.textContent="";const p=document.createElement("p");p.className="err";p.textContent="Erro: "+(e&&e.message||e);out.append(p)}};
+
+const themeToggle=$("themeToggle");
+function aplicarTema(){
+ const atual=document.documentElement.dataset.theme==="dark"?"dark":"light";
+ const novo=atual==="dark"?"light":"dark";
+ document.documentElement.dataset.theme=novo;
+ themeToggle.textContent=novo==="dark"?"Modo escuro":"Modo claro";
+ themeToggle.setAttribute("aria-pressed",novo==="dark"?"true":"false");
+}
+themeToggle.addEventListener("click",aplicarTema);
+themeToggle.textContent=(document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches))?"Modo escuro":"Modo claro";
+
+$("clearData").addEventListener("click",()=>{
+ ["fPlan","fXml"].forEach(id=>{$(id).value="";rotulo(id)});
+ ["pNome","pDoc","iProd","eFaz","ePes","cFaz","cPes"].forEach(id=>{$(id).value=""});
+ $("usaIE").checked=true;
+ blob=null;
+ out.replaceChildren();
+ prontos();
+});
+
+window.addEventListener("pagehide",()=>{
+ ["fPlan","fXml"].forEach(id=>{if($(id))$(id).value=""});
+ blob=null;
+});
+</script>
+
+</body></html>

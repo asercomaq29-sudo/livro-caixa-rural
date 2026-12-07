@@ -20,6 +20,9 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+if "tema" not in st.session_state:
+    st.session_state["tema"] = "Claro"
+
 ORDEM = ["VERDE", "AMARELO", "VERMELHO", "AZUL", "LARANJA"]
 LABELS = {
     "VERDE": ("Solicitar", "🟢"),
@@ -28,6 +31,113 @@ LABELS = {
     "AZUL": ("Frete", "🔵"),
     "LARANJA": ("Dúvida", "🟠"),
 }
+
+tema_topo = st.session_state["tema"] == "Escuro"
+st.session_state["tema"] = "Escuro" if tema_topo else "Claro"
+escuro = tema_topo
+
+cores = """
+:root {
+  --bg: #f7f8f6;
+  --surface: #ffffff;
+  --surface2: #eef3ef;
+  --ink: #202a23;
+  --muted: #657268;
+  --line: #dfe5df;
+  --accent: #b8d0b8;
+  --accent-ink: #26352b;
+}
+"""
+if escuro:
+    cores = """
+:root {
+  --bg: #0f1511;
+  --surface: #171f19;
+  --surface2: #1d2820;
+  --ink: #e8eee9;
+  --muted: #9aab9e;
+  --line: #2c3a30;
+  --accent: #7fc596;
+  --accent-ink: #0b1a10;
+}
+"""
+
+st.markdown(
+    f"""
+<style>
+{cores}
+.stApp {{
+  background: var(--bg);
+  color: var(--ink);
+}}
+[data-testid="stSidebar"] {{ display: none; }}
+[data-testid="stMainBlockContainer"] {{
+  max-width: 980px;
+  padding-top: 1.2rem;
+  padding-bottom: 3rem;
+}}
+.hero {{
+  height: 150px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  background:
+    linear-gradient(135deg, rgba(176,210,188,.16), rgba(255,255,255,.08)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 980 150'%3E%3Crect width='980' height='150' fill='%23b8c9b8'/%3E%3Ccircle cx='820' cx='820' cy='45' r='28' fill='%23e8c875'/%3E%3Cpath d='M0 95 Q190 55 390 95 T980 82 V150 H0Z' fill='%23a3bda5'/%3E%3Cpath d='M0 112 Q250 78 500 112 T980 94 V150 H0Z' fill='%237f9f83'/%3E%3Crect x='390' y='64' width='80' height='54' fill='%23a46750'/%3E%3Cpolygon points='378,66 430,34 482,66' fill='%236b4135'/%3E%3Crect x='422' y='88' width='16' height='30' fill='%237b4c3d'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+}}
+h1 {{ color: var(--ink) !important; margin-bottom: 0.15rem !important; }}
+.subtitulo {{ color: var(--muted); margin-bottom: 1.5rem; }}
+.painel {{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 14px rgba(20,35,24,.05);
+}}
+.painel h3 {{ margin: 0 0 12px 0; color: var(--ink); }}
+.painel .numero {{
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #1f5e48;
+  color: white;
+  margin-right: 10px;
+}}
+[data-testid="stFileUploader"] section {{
+  background: var(--surface2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+}}
+[data-testid="stForm"] {{
+  border: 0;
+}}
+div.stButton > button,
+div[data-testid="stFormSubmitButton"] > button {{
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  min-height: 46px;
+  font-weight: 700;
+}}
+.privacidade {{
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 10px 0 18px;
+}}
+</style>
+""",
+    unsafe_allow_html=True,
+)
 
 
 @st.cache_resource(show_spinner=False)
@@ -88,46 +198,81 @@ with st.sidebar:
     st.caption("Processamento só em memória. Não grava arquivos no servidor.")
     st.caption("Ferramenta de triagem — não substitui análise fiscal.")
 
-st.title("🌾 Livro Caixa Rural")
-st.caption("Classifique notas do Monitor Fiscal e cruze com XMLs para separar o que pedir ao cliente.")
+st.markdown('<div class="hero"></div>', unsafe_allow_html=True)
+cabecalho = st.columns([8, 1.5])
+with cabecalho[0]:
+    st.markdown("# Livro Caixa Rural <span style='font-size:12px;color:var(--muted);font-weight:600'>v13</span>", unsafe_allow_html=True)
+    st.markdown(
+        '<div class="subtitulo">Triagem do Monitor Fiscal. Classifica cada nota e gera o Excel com as 5 abas.</div>',
+        unsafe_allow_html=True,
+    )
+with cabecalho[1]:
+    if st.button("☀ Modo claro" if tema_topo else "🌙 Modo escuro", use_container_width=True):
+        st.session_state["tema"] = "Claro" if tema_topo else "Escuro"
+        st.rerun()
+
+st.markdown(
+    '<div class="privacidade">Tudo roda no servidor desta aplicação em memória. '
+    'Os arquivos não são gravados em disco. Ao sair da tela ou limpar os dados, o resultado é descartado.</div>',
+    unsafe_allow_html=True,
+)
 
 with st.form("analise", clear_on_submit=False):
     col_a, col_b = st.columns(2)
 
     with col_a:
-        st.subheader("Arquivos")
-        planilha = st.file_uploader(
-            "Planilha do Monitor Fiscal",
-            type=["xlsx"],
-            help="Notas ainda não escrituradas no Livro Caixa.",
-        )
-        xmls = st.file_uploader(
-            "XMLs das notas (ZIP ou XML)",
-            type=["zip", "xml"],
-            accept_multiple_files=True,
-            help="Melhora a classificação pelo endereço de entrega (fazenda × residência).",
-        )
+        with st.container(border=True):
+            st.markdown("### <span class='numero'>1</span> Planilha do Monitor Fiscal", unsafe_allow_html=True)
+            planilha = st.file_uploader(
+                "Escolha ou arraste a planilha",
+                type=["xlsx"],
+                help="Notas ainda não escrituradas no Livro Caixa.",
+                key="planilha_monitor",
+            )
+        with st.container(border=True):
+            st.markdown("### <span class='numero'>2</span> XMLs das notas", unsafe_allow_html=True)
+            xmls = st.file_uploader(
+                "Escolha ou arraste os ZIPs ou XMLs",
+                type=["zip", "xml"],
+                accept_multiple_files=True,
+                help="Melhora a classificação pelo endereço de entrega (fazenda × residência).",
+                key="xmls_notas",
+            )
+            st.caption(
+                "Com os XMLs a aplicação confere endereço de entrega, IE do destinatário e tomador do frete. "
+                "Sem eles, mais notas ficam em dúvida."
+            )
 
     with col_b:
-        st.subheader("Cliente")
-        nome = st.text_input("Nome do produtor", placeholder="Como aparece nas notas / fretes")
-        doc = st.text_input("CPF ou CNPJ do produtor", placeholder="000.000.000-00")
-        fazenda = st.text_input(
-            "Endereço da propriedade (termos)",
-            placeholder="FAZENDA PRIMAVERA, ZONA RURAL, BR 365",
-            help="Separe por vírgula. Usado no cruzamento com o XML.",
-        )
-        pessoal = st.text_input(
-            "Endereço residencial (termos)",
-            placeholder="TIPUANA, MORADA DO SOL, CONDOMÍNIO",
-            help="Separe por vírgula.",
-        )
-        c1, c2 = st.columns(2)
-        ceps_f = c1.text_input("CEPs da fazenda", placeholder="opcional")
-        ceps_p = c2.text_input("CEPs residenciais", placeholder="opcional")
-        debug = st.checkbox("Incluir colunas de endereço do XML no Excel", value=False)
+        with st.container(border=True):
+            st.markdown("### <span class='numero'>3</span> Produtor e endereços", unsafe_allow_html=True)
+            nome = st.text_input("Nome do produtor", placeholder="Como aparece nas notas / fretes")
+            doc = st.text_input("CPF ou CNPJ do produtor", placeholder="000.000.000-00")
+            fazenda, pessoal, ceps_f, ceps_p = "", "", "", ""
+            debug = False
+            with st.expander("Ajustar dados do cliente", expanded=False):
+                fazenda = st.text_input(
+                    "Endereço da propriedade (termos)",
+                    placeholder="FAZENDA PRIMAVERA, ZONA RURAL, BR 365",
+                )
+                pessoal = st.text_input(
+                    "Endereço residencial (termos)",
+                    placeholder="TIPUANA, MORADA DO SOL, CONDOMÍNIO",
+                )
+                c1, c2 = st.columns(2)
+                ceps_f = c1.text_input("CEPs da fazenda", placeholder="opcional")
+                ceps_p = c2.text_input("CEPs residenciais", placeholder="opcional")
+                debug = st.checkbox("Incluir colunas de endereço do XML no Excel", value=False)
 
-    enviado = st.form_submit_button("Analisar", type="primary", use_container_width=True)
+    enviado = st.form_submit_button("Analisar notas", type="primary", use_container_width=True)
+
+col_limpar, _ = st.columns([1, 3])
+with col_limpar:
+    if st.button("Limpar dados da tela", use_container_width=True):
+        st.session_state.pop("resultado", None)
+        for chave in ("planilha_monitor", "xmls_notas"):
+            st.session_state.pop(chave, None)
+        st.rerun()
 
 if enviado:
     if planilha is None:
