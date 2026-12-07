@@ -168,6 +168,26 @@ def _pergunta_destinacao(texto: str) -> str:
     return "Confirmar onde ou em qual atividade o item foi utilizado."
 
 
+def _identidade_veiculo(texto: str) -> str | None:
+    n = normalizar(texto)
+    modelo = re.search(r"(?<![A-Z0-9])(?:GM\s*[/\-]?\s*S10|CHEVROLET\s+S10)(?![A-Z0-9])", n)
+    placa = re.search(r"(?<![A-Z0-9])[A-Z]{3}[- ]?(?:\d[A-Z0-9]\d{2}|\d{4})(?![A-Z0-9])", n)
+    chassi = re.search(r"(?<![A-Z0-9])[A-HJ-NPR-Z0-9]{17}(?![A-Z0-9])", n)
+    contexto = re.search(
+        r"(?<![A-Z0-9])(LUBRIFICANTE|OLEO|PECA|PECAS|ROLAMENTO|JUNTA|REVISAO|MANUTENCAO|"
+        r"ALINHAMENTO|MECANICA|CONSERTO|REPARO|VEICULO|AUTOMOVEL|CAMINHONETE|PICKUP)(?![A-Z0-9])",
+        n,
+    )
+    if not contexto or not (modelo or placa or chassi):
+        return None
+    identificacao = "GM/S10" if modelo else "veículo"
+    if placa:
+        identificacao += f" (placa {placa.group(0).replace('-', '').replace(' ', '')})"
+    elif chassi:
+        identificacao += f" (chassi final {chassi.group(0)[-4:]})"
+    return identificacao
+
+
 def _xml_identificacao_pendente(xml: dict | None) -> str | None:
     descricoes_genericas = {"", "PRODUTO", "ITEM", "PRODUTO SEM DESCRICAO", "ITEM SEM DESCRICAO",
                             "VENDA DE MERCADORIA", "DIVERSOS"}
@@ -297,6 +317,27 @@ def _classificar(tipo, natureza, produto, cfop, row, regras, produtor, xml) -> R
         return _r("VERMELHO", "Nitrato saborizado para consumo/suplementação humana (não insumo agrícola).")
 
     n_total = normalizar(texto_total)
+    identidade_veiculo = _identidade_veiculo(texto_total)
+    item_veiculo = re.search(
+        r"(?<![A-Z0-9])(LUBRIFICANTE|OLEO|PECA|PECAS|ROLAMENTO|JUNTA|REVISAO|MANUTENCAO|"
+        r"ALINHAMENTO|MECANICA|CONSERTO|REPARO|ACESSORIO)(?![A-Z0-9])",
+        n_total,
+    )
+    if identidade_veiculo and item_veiculo:
+        if re.search(r"(?<![A-Z0-9])(VEICULO PARTICULAR|CARRO PARTICULAR|AUTOMOVEL PARTICULAR|"
+                     r"VEICULO DE PASSEIO|CARRO DE PASSEIO|AUTOMOVEL DE PASSEIO|"
+                     r"USO PARTICULAR|USO PESSOAL)(?![A-Z0-9])", n_total):
+            return _r("VERMELHO", f"Despesa ligada a veículo de uso pessoal ({identidade_veiculo}).")
+        if re.search(r"(?<![A-Z0-9])(USO RURAL|ATIVIDADE RURAL|USO AGROPECUARIO|ATIVIDADE AGROPECUARIA|"
+                     r"NA FAZENDA|PROPRIEDADE RURAL)(?![A-Z0-9])", n_total):
+            return _r("VERDE", f"Uso rural do {identidade_veiculo} identificado no documento; "
+                      "a dedutibilidade deve ser analisada separadamente.")
+        return _r(
+            "LARANJA",
+            f"Confirmação única sobre o {identidade_veiculo}: informar se é utilizado na atividade rural. "
+            "A mesma resposta vale para todas as notas de manutenção e peças identificadas com esse veículo.",
+        )
+
     servico_veicular = re.search(
         r"(?<![A-Z0-9])(PELICULA|INSULFILM|PPF|FILME AUTOMOTIVO|ACESSORIO AUTOMOTIVO|"
         r"PECA AUTOMOTIVA|ESTETICA AUTOMOTIVA|VITRIFICACAO|CRISTALIZACAO)(?![A-Z0-9])",

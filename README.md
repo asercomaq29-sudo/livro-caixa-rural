@@ -67,6 +67,10 @@ Ordem das regras (a primeira que casa vence): **Frete → Remessa → Pessoal/Ru
 - **Dúvidas específicas:** quando a natureza é conhecida mas falta destinação, a observação pergunta pelo dado necessário
   (equipamento, veículo, local de instalação ou finalidade). Código/NCM/GTIN sem descrição suficiente são informados na pergunta
   para permitir conferência do nome comercial no catálogo ou ficha do fabricante.
+- **Pessoal identificado:** conteúdo digital de leitura, fórmula manipulada, exame toxicológico para CNH, utensílios domésticos
+  e produtos/serviços expressamente ligados a piscinas são classificados como pessoais. Peças e serviços identificados com o
+  mesmo veículo, mas sem indicação de uso particular ou rural, permanecem em VERIFICAR com uma confirmação compartilhada sobre
+  a utilização desse veículo.
 - **Endereço (XML):** usa `<entrega>` quando existir, senão o endereço do destinatário. VERDE com endereço residencial → VERMELHO,
   exceto quando o produto for essencialmente rural ou o documento declarar expressamente a destinação rural. LARANJA com endereço
   residencial **não** é rebaixada (não se presume): só recebe observação. Endereço residencial e ausência de IE, isoladamente,

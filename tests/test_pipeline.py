@@ -74,6 +74,25 @@ def test_xml_identifica_item_com_codigo_comercial_sem_descricao_na_planilha(cfg)
     assert "pessoal" in g["VERMELHO"][0]["motivo"].lower()
 
 
+def test_itens_pessoais_do_teste_e_notas_da_s10_no_pipeline(cfg):
+    rows = []
+    for chave, produto in zip(
+        (CH1, CH2, CH3),
+        ("OLEO LUBRIFICANTE, PECAS, ROLAMENTO E JUNTA GM/S10",
+         "REVISAO GM/S10 40.000 KM", "ALINHAMENTO DIANTEIRO GM/S10"),
+    ):
+        row = nota(produto, chave=chave, natureza="MANUTENCAO")
+        row[10] = "AUTUS / AUTO EIXO"
+        rows.append(row)
+
+    grupos, _ = rodar(rows, None, cfg)
+    motivos = [r["motivo"] for r in grupos["LARANJA"]]
+    assert len(motivos) == 3
+    assert len(set(motivos)) == 1
+    assert "Confirmação única sobre o GM/S10" in motivos[0]
+    assert not grupos["VERDE"] and not grupos["VERMELHO"]
+
+
 def test_ncm_do_item_xml_pode_identificar_insumo_rural(cfg):
     xml = nfe_xml(CH1, xml_item={
         "codigo": "FERT-01",

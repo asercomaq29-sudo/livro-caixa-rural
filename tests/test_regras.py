@@ -222,6 +222,50 @@ def test_nitrato_humano_saborizado(produto, emitente):
 
 
 @pytest.mark.parametrize("produto", [
+    "CONTEUDO DE LEITURA DIGITAL - CLASSICOS",
+    "FORMULA MANIPULADA",
+    "ANALISE TOXICOLOGICA PARA CNH",
+    "FRIGIDEIRA COM TAMPA",
+    "GERADOR DE CLORO PARA PISCINA",
+    "ELEVADOR DE ALCALINIDADE PARA PISCINA",
+    "INSTALACAO DO GERADOR DE CLORO EM PISCINA",
+])
+def test_itens_pessoais_identificados_no_teste(produto):
+    resultado = classificar_nota({
+        "produto": produto, "natureza": "COMPRA", "cfop": "5102", "tipo": "nfe",
+        "destinatario": "JOAO DA SILVA", "cpf": "11122233344",
+    }, R, P)
+    assert (resultado.classif, resultado.solicitar) == ("VERMELHO", "NÃO")
+
+
+@pytest.mark.parametrize("produto", [
+    "LUBRIFICANTES, PECAS, ROLAMENTO E JUNTA GM/S10",
+    "REVISAO GM/S10 40.000 KM",
+    "ALINHAMENTO DIANTEIRO GM/S10",
+])
+def test_notas_da_s10_compartilham_confirmacao_de_uso(produto):
+    resultado = classificar_nota({
+        "produto": produto, "natureza": "SERVICO", "cfop": "5102", "tipo": "nfe",
+        "destinatario": "JOAO DA SILVA", "cpf": "11122233344",
+    }, R, P)
+    assert resultado.classif == "LARANJA"
+    assert resultado.solicitar == "VERIFICAR"
+    assert "Confirmação única sobre o GM/S10" in resultado.motivo
+    assert "A mesma resposta vale para todas as notas" in resultado.motivo
+
+
+def test_uso_da_s10_expressamente_identificado_prevalece():
+    base = {"natureza": "SERVICO", "cfop": "5102", "tipo": "nfe",
+            "destinatario": "JOAO DA SILVA", "cpf": "11122233344"}
+    rural = classificar_nota({**base, "produto": "REVISAO GM/S10 PARA USO RURAL"}, R, P)
+    pessoal = classificar_nota({**base, "produto": "REVISAO GM/S10 PARA USO PARTICULAR"}, R, P)
+    passeio = classificar_nota({**base, "produto": "REVISAO GM/S10 CARRO DE PASSEIO"}, R, P)
+    assert rural.classif == "VERDE"
+    assert pessoal.classif == "VERMELHO"
+    assert passeio.classif == "VERMELHO"
+
+
+@pytest.mark.parametrize("produto", [
     "PAO DE MEL PROTEICO",
     "FORTADO VL NEW SKU",
     "CAPSULA NESPRESSO FORTADO",
