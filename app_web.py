@@ -23,7 +23,12 @@ html, body, [data-testid="stAppViewContainer"] { margin: 0 !important; padding: 
   padding: 0 !important;
   max-width: none !important;
 }
-.block-container { padding: 0 !important; }
+[data-testid="block-container"], .block-container, [data-testid="stVerticalBlock"] {
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+}
+.main, [data-testid="stMain"] { height: 100vh; }
 iframe { display: block; border: 0; }
 </style>
 """,

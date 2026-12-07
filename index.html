@@ -15,8 +15,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font-bo
 .wrap{max-width:780px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
 header{display:flex;flex-direction:column;gap:5px;margin-bottom:18px}
 .brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
- .theme-row{display:flex;justify-content:flex-end;margin:-2px 0 2px}
- .theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 12px;font:600 12px var(--font-body);cursor:pointer}
+ .theme-row{display:flex;justify-content:flex-end;margin:-6px 0 2px}
+ .theme-btn{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:50%;padding:0;cursor:pointer}
+ .theme-btn svg{width:17px;height:17px}
  .theme-btn:hover{border-color:var(--accent);color:var(--ink)}
  .clear-row{display:flex;justify-content:flex-end;margin:8px 0 0}
  .clear-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:8px 12px;font:600 12px var(--font-body);cursor:pointer}
@@ -104,7 +105,7 @@ ul.info{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted);di
 <path d="M0 134Q200 120 420 128T800 124V160H0Z" fill="var(--field)"/>
 <g clip-path="url(#fld)" stroke="var(--row)" stroke-width="2.5"><line x1="470" y1="116" x2="-120" y2="160"/><line x1="470" y1="116" x2="-10" y2="160"/><line x1="470" y1="116" x2="100" y2="160"/><line x1="470" y1="116" x2="210" y2="160"/><line x1="470" y1="116" x2="320" y2="160"/><line x1="470" y1="116" x2="430" y2="160"/><line x1="470" y1="116" x2="540" y2="160"/><line x1="470" y1="116" x2="650" y2="160"/><line x1="470" y1="116" x2="760" y2="160"/><line x1="470" y1="116" x2="870" y2="160"/><line x1="470" y1="116" x2="980" y2="160"/></g>
 </svg></div>
-<div class="theme-row"><button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro e escuro">Claro / Escuro</button></div>
+<div class="theme-row"><button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro"></button></div>
 <div class="brand"><h1>Livro Caixa Rural</h1><span class="ver">v14</span></div>
 <p class="lead">Triagem do Monitor Fiscal. Classifica cada nota e gera o Excel com as 5 abas. Tudo roda no seu navegador e os arquivos não são enviados a nenhum servidor.</p>
 </header>
@@ -448,15 +449,21 @@ $("go").onclick=async()=>{out.replaceChildren();const w=document.createElement("
  }catch(e){out.textContent="";const p=document.createElement("p");p.className="err";p.textContent="Erro: "+(e&&e.message||e);out.append(p)}};
 
 const themeToggle=$("themeToggle");
+function temaIcone(escuro){
+ return escuro
+  ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>'
+  :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+}
 function aplicarTema(){
  const atual=document.documentElement.dataset.theme==="dark"?"dark":"light";
  const novo=atual==="dark"?"light":"dark";
  document.documentElement.dataset.theme=novo;
- themeToggle.textContent=novo==="dark"?"Modo escuro":"Modo claro";
+ themeToggle.innerHTML=temaIcone(novo==="dark");
  themeToggle.setAttribute("aria-pressed",novo==="dark"?"true":"false");
 }
 themeToggle.addEventListener("click",aplicarTema);
-themeToggle.textContent=(document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches))?"Modo escuro":"Modo claro";
+const escuroInicial=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
+themeToggle.innerHTML=temaIcone(escuroInicial);
 
 $("clearData").addEventListener("click",()=>{
  ["fPlan","fXml"].forEach(id=>{$(id).value="";rotulo(id)});
