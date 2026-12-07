@@ -201,9 +201,13 @@ def _classificar(tipo, natureza, produto, cfop, row, regras, produtor, xml) -> R
                             or bool(regras.achar("emitente_rural", emitente)))
     nunca_rural = regras.achar("pessoal_nunca_rural", texto_total)
     ecommerce = regras.achar("pessoal_ecommerce_emitente", emitente)
+    pessoal_direto = regras.achar("pessoal_direto", texto_total)
 
     if pessoal and rural and not tapete_banco_maquina:
         return _r("LARANJA", f"Divergência: termos pessoais ('{pessoal}') e rurais ('{rural}') na mesma nota.")
+
+    if pessoal_direto and not agro_emitente and not rural_explicitamente:
+        return _r("VERMELHO", f"Despesa pessoal direta (termo: {pessoal_direto}).")
 
     if rural_explicitamente and not (nunca_rural and not rural):
         essencial = bool(regras.achar("rural_produto", produto) or tapete_banco_maquina)

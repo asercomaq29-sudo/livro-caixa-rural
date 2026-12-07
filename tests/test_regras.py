@@ -29,7 +29,7 @@ def test_colunas_emitente_nao_confunde_com_ie():
     ("HERBICIDA GLIFOSATO 20L", "VERDE"),
     ("VACINA ANTIAFTOSA BOVINA", "VERDE"),
     ("BATERIA PARA TRATOR", "VERDE"),
-    ("MEDICAMENTO HUMANO DIPIRONA", "LARANJA"),
+    ("MEDICAMENTO HUMANO DIPIRONA", "VERMELHO"),
     ("GASOLINA COMUM", "LARANJA"),
     ("BATERIA CELULAR", "VERMELHO"),
     ("CONDENSADORA AR CONDICIONADO", "VERMELHO"),
@@ -169,6 +169,28 @@ def test_ecommerce_sem_descricao_pessoal(emitente, produto):
     row = {"produto": produto, "natureza": "VENDA", "cfop": "5102", "tipo": "nfe",
            "destinatario": "JOAO DA SILVA", "cpf": "11122233344", "emitente": emitente}
     assert classificar_nota(row, R, P).classif == "VERMELHO"
+
+
+@pytest.mark.parametrize("produto,emitente", [
+    ("CONSULTA MEDICA", "CLINICA PARTICULAR"),
+    ("EXAME LABORATORIAL", "LABORATORIO CLINICO"),
+    ("PROCEDIMENTO DERMATOLOGICO", "CLINICA DE ESTETICA"),
+    ("ESCLEROTERAPIA", "CLINICA DE VEIAS"),
+    ("FILME PPF PARA VEICULO", "ESTETICA AUTOMOTIVA"),
+    ("INSTALACAO DE INSULFILM", "OFICINA DE PELICULAS"),
+    ("BICICLETA DE PASSEIO", "LOJA ESPORTIVA"),
+    ("TENIS ESPORTIVO", "LOJA ESPORTIVA"),
+    ("CAMISETA E CALCA", "LOJA DE ROUPAS"),
+    ("SUPLEMENTO ALIMENTAR PARA SER HUMANO", "LOJA DE SUPLEMENTOS"),
+    ("PIZZA GRANDE", "PIZZARIA"),
+    ("STREAMING PREMIUM", "NETFLIX"),
+])
+def test_classificacao_direta_pessoal(produto, emitente):
+    row = {"produto": produto, "natureza": "COMPRA", "cfop": "5102", "tipo": "nfe",
+           "destinatario": "JOAO DA SILVA", "cpf": "11122233344", "emitente": emitente}
+    r = classificar_nota(row, R, P)
+    assert r.classif == "VERMELHO"
+    assert r.solicitar == "NÃO"
 
 
 def test_cancelada_mantem_linha_e_nao_solicita():
