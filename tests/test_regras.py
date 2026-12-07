@@ -130,6 +130,35 @@ def test_emitente_laboratorio_rural():
     assert classificar_nota(row, R, P).classif == "VERDE"
 
 
+@pytest.mark.parametrize("produto,emitente,esperado", [
+    ("CONSULTA MEDICA", "CLINICA PARTICULAR", "VERMELHO"),
+    ("EXAME DE RESSONANCIA", "HOSPITAL SAO JOAO", "VERMELHO"),
+    ("SUPLEMENTO ALIMENTAR PROTEINA", "LOJA DE SUPLEMENTOS", "VERMELHO"),
+    ("PIZZA GRANDE", "PIZZARIA", "VERMELHO"),
+    ("STREAMING PREMIUM", "NETFLIX", "VERMELHO"),
+    ("CAMISETA ESPORTIVA", "LOJA DE ESPORTES", "VERMELHO"),
+    ("BICICLETA DE PASSEIO", "", "VERMELHO"),
+    ("FILME PPF PARA VEICULO", "ESTETICA AUTOMOTIVA", "VERMELHO"),
+    ("SOFA PARA SALA", "", "VERMELHO"),
+    ("TELEVISAO 55 POLEGADAS", "", "VERMELHO"),
+])
+def test_categorias_pessoais_refinadas(produto, emitente, esperado):
+    row = {"produto": produto, "natureza": "COMPRA", "cfop": "5102", "tipo": "nfe",
+           "destinatario": "JOAO DA SILVA", "cpf": "11122233344", "emitente": emitente}
+    assert classificar_nota(row, R, P).classif == esperado
+
+
+@pytest.mark.parametrize("produto", [
+    "SUPLEMENTO MINERAL BOVINO",
+    "VACINA BOVINA",
+    "MEDICAMENTO VETERINARIO",
+])
+def test_suplemento_e_medicamento_rural(produto):
+    row = {"produto": produto, "natureza": "COMPRA", "cfop": "5102", "tipo": "nfe",
+           "destinatario": "JOAO DA SILVA", "cpf": "11122233344", "emitente": "DISTRIBUIDORA AGROPECUARIA"}
+    assert classificar_nota(row, R, P).classif != "VERMELHO"
+
+
 def test_cancelada_mantem_linha_e_nao_solicita():
     r = classificar_nota({"produto": "SEMENTE", "natureza": "VENDA", "cfop": "5102", "tipo": "nfe", "status": "Cancelada"}, R, P)
     assert (r.classif, r.solicitar) == ("VERDE", "NÃO") and "CANCELADA" in r.motivo
