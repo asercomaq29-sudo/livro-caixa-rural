@@ -582,9 +582,9 @@ function processar(rows,itens,P,E){const idx=itens.length?indexar(itens):{docs:n
  const g={VERDE:[],AMARELO:[],VERMELHO:[],AZUL:[],LARANJA:[]},st={},semXml=[];let reb=0,pro=0;
  for(const row of rows){const ch=D(row.chave),doc=idx.docs.get(ch);
   if(doc)idx.usados.add(ch);else if(itens.length)semXml.push(row.chave||row.numero);
-  const itens=doc&&Array.isArray(doc.itens)?doc.itens:[],
-   xmlDesc=itens.map(i=>[i.descricao,i.codigo].filter(Boolean).join(" ")).filter(Boolean),
-   ncms=[...new Set(itens.map(i=>D(i.ncm)).filter(n=>n.length===8))],
+  const itensDoc=doc&&Array.isArray(doc.itens)?doc.itens:[],
+   xmlDesc=itensDoc.map(i=>[i.descricao,i.codigo].filter(Boolean).join(" ")).filter(Boolean),
+   ncms=[...new Set(itensDoc.map(i=>D(i.ncm)).filter(n=>n.length===8))],
    base=xmlDesc.length?{...row,produto:[row.produto,...xmlDesc].filter(Boolean).join(" ; "),ncm:row.ncm||(ncms.length===1?ncms[0]:null)}:row,
    rc=doc&&doc.desc&&!N(row.natureza).includes(N(doc.desc).slice(0,30))?{...base,natureza:(row.natureza||"")+" | "+doc.desc}:base;
   let r=classificar(rc,P,doc,idx.canc.has(ch));const antes=r.c;
@@ -592,7 +592,7 @@ function processar(rows,itens,P,E){const idx=itens.length?indexar(itens):{docs:n
   const te=doc&&doc.tipo!=="cte"?tipoEnd(E,end):"SEM_INFO",addr=end?Object.values(end).filter(Boolean).join(" | "):"";
   const ieN=nIE((doc&&doc.ieDest)||row.ie_dest);
   const pv={ie:!!(P.usaIE&&ieN&&P.ies.has(ieN)),nome:!!hit(E.rf,row.destinatario)&&!hit(E.rp,row.destinatario),emit:hit(R.emitAgro,row.emitente)};
-  if(itens.length&&doc)st[te]=(st[te]||0)+1;
+  if(itensDoc.length&&doc)st[te]=(st[te]||0)+1;
   r=aplicaEnd(r,te,orig,addr,pv);if(antes==="VERDE"&&r.c==="VERMELHO")reb++;if(antes==="LARANJA"&&r.c==="VERDE")pro++
   g[r.c].push({...row,data:row.emissao||(doc&&doc.data)||null,classif:r.c,solicitar:r.s,motivo:r.m})}
  Object.values(g).forEach(l=>l.sort((a,b)=>(b.data||"").localeCompare(a.data||"")));
