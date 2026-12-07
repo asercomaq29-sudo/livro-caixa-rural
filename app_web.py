@@ -6,7 +6,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="Livro Caixa Rural",
+    page_title="Análise - Monitor de Consulta",
     page_icon="🌾",
     layout="wide",
     initial_sidebar_state="collapsed",
