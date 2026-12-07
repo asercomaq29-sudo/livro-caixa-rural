@@ -60,8 +60,19 @@ Ordem das regras (a primeira que casa vence): **Frete → Remessa → Pessoal/Ru
 - **Termos claros** (semente, defensivo, ração…) → VERDE. **Termos de uso misto** (combustível, óleo, bateria, cimento, medicamento…)
   → LARANJA, e só viram VERDE com indício rural no texto (ex.: "vacina **bovina**", "bateria **trator**") ou se o XML provar
   **entrega na propriedade**.
-- **Endereço (XML):** usa `<entrega>` quando existir, senão o endereço do destinatário. VERDE com endereço residencial → VERMELHO
-  (motivo explicado). LARANJA com endereço residencial **não** é rebaixada (não se presume): só recebe observação.
+- **Identificação pelo documento:** além da planilha, o XML da NF-e fornece descrição, código comercial, NCM e GTIN dos itens.
+  Produtos identificados como pessoais (por exemplo, pão de mel proteico e cápsulas Fortado VL) vão direto para VERMELHO.
+  Serviços/obras expressamente destinados à fazenda ou a uma instalação produtiva podem ir para VERDE, mesmo com descrição
+  genérica como manutenção ou modificação.
+- **Dúvidas específicas:** quando a natureza é conhecida mas falta destinação, a observação pergunta pelo dado necessário
+  (equipamento, veículo, local de instalação ou finalidade). Código/NCM/GTIN sem descrição suficiente são informados na pergunta
+  para permitir conferência do nome comercial no catálogo ou ficha do fabricante.
+- **Endereço (XML):** usa `<entrega>` quando existir, senão o endereço do destinatário. VERDE com endereço residencial → VERMELHO,
+  exceto quando o produto for essencialmente rural ou o documento declarar expressamente a destinação rural. LARANJA com endereço
+  residencial **não** é rebaixada (não se presume): só recebe observação. Endereço residencial e ausência de IE, isoladamente,
+  não definem a finalidade.
+- **Dedutibilidade:** VERDE indica finalidade rural, mas não conclui que o valor seja dedutível; benfeitorias, investimentos e bens
+  duráveis exigem análise contábil e fiscal separada.
 - **Frete:** detectado por tipo `cte`, CFOP 5.351–5.359/6.351–6.359 ou NFSe de transporte. O tomador é lido do XML do CTe
   (`toma3`/`toma4`) quando disponível.
 - **Cancelada/denegada** (coluna Status ou evento de cancelamento no XML): a linha é mantida, `Solicitar = NÃO` e o motivo avisa.

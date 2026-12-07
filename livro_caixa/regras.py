@@ -127,10 +127,69 @@ class Resultado:
     motivo: str
     confirmavel: bool = False  # LARANJA que vira VERDE se o XML provar entrega na propriedade
     rural_essencial: bool = False
+    destinacao_rural_explicita: bool = False
 
 
-def _r(classif, motivo, solicitar=None, confirmavel=False, rural_essencial=False) -> Resultado:
-    return Resultado(classif, solicitar or SOLICITAR[classif], motivo, confirmavel, rural_essencial)
+def _r(classif, motivo, solicitar=None, confirmavel=False, rural_essencial=False,
+       destinacao_rural_explicita=False) -> Resultado:
+    return Resultado(classif, solicitar or SOLICITAR[classif], motivo, confirmavel, rural_essencial,
+                     destinacao_rural_explicita)
+
+
+def _local_rural_explicito(texto: str) -> str | None:
+    texto = normalizar(texto)
+    servico = re.search(
+        r"(?<![A-Z0-9])(OBRA|CONSTRUCAO|MODIFICACAO|INSTALACAO|MANUTENCAO|REFORMA|"
+        r"REPARO|SERVICO|ATENDIMENTO|REDE ELETRICA)(?![A-Z0-9])",
+        texto,
+    )
+    local = re.search(
+        r"(?<![A-Z0-9])(FAZENDA|PROPRIEDADE RURAL|IMOVEL RURAL|ZONA RURAL|AREA RURAL|SITIO|CHACARA|"
+        r"INSTALACAO PRODUTIVA|UNIDADE PRODUTIVA RURAL|ATIVIDADE RURAL|CRIACAO DE ANIMAIS)(?![A-Z0-9])",
+        texto,
+    )
+    return local.group(0) if servico and local else None
+
+
+def _pergunta_destinacao(texto: str) -> str:
+    n = normalizar(texto)
+    if re.search(r"(?<![A-Z0-9])(BOMBA HIDRAULICA|BOMBA)(?![A-Z0-9])", n):
+        return "Confirmar em qual equipamento a bomba foi instalada ou utilizada."
+    if re.search(r"(?<![A-Z0-9])(PELICULA|INSULFILM|PPF|FILME AUTOMOTIVO|ACESSORIO AUTOMOTIVO|PECA AUTOMOTIVA)(?![A-Z0-9])", n):
+        return "Confirmar em qual veículo a película, peça ou acessório foi aplicado/instalado."
+    if re.search(r"(?<![A-Z0-9])(PORTA|CIMENTO|TIJOLO|CONCRETO|ARGAMASSA|MATERIAL DE CONSTRUCAO|MATERIAL ELETRICO)(?![A-Z0-9])", n):
+        return "Confirmar em qual imóvel, instalação ou equipamento o material foi aplicado."
+    if re.search(r"(?<![A-Z0-9])CERTIFICADO DIGITAL(?![A-Z0-9])", n):
+        return "Confirmar para qual finalidade e atividade o certificado digital é utilizado."
+    if re.search(r"(?<![A-Z0-9])(MANUTENCAO|REFORMA|REPARO|CONSERTO|REVISAO|OBRA)(?![A-Z0-9])", n):
+        return "Identificar o equipamento, instalação ou local atendido pelo serviço."
+    if re.search(r"(?<![A-Z0-9])(BOMBA|PECA|MATERIAL|EQUIPAMENTO)(?![A-Z0-9])", n):
+        return "Informar em qual equipamento ou local o item foi utilizado."
+    return "Confirmar onde ou em qual atividade o item foi utilizado."
+
+
+def _xml_identificacao_pendente(xml: dict | None) -> str | None:
+    descricoes_genericas = {"", "PRODUTO", "ITEM", "PRODUTO SEM DESCRICAO", "ITEM SEM DESCRICAO",
+                            "VENDA DE MERCADORIA", "DIVERSOS"}
+    for item in (xml or {}).get("itens", []):
+        descricao = normalizar(item.get("descricao"))
+        if descricao not in descricoes_genericas and len(descricao) > 3:
+            continue
+        identificadores = []
+        codigo = str(item.get("codigo") or "").strip()
+        ncm = so_digitos(item.get("ncm"))
+        gtin = str(item.get("gtin") or "").strip()
+        if codigo:
+            identificadores.append(f"código comercial '{codigo}'")
+        if ncm:
+            identificadores.append(f"NCM {ncm}")
+        if gtin and normalizar(gtin) != "SEM GTIN":
+            identificadores.append(f"GTIN {gtin}")
+        if identificadores:
+            ids = ", ".join(identificadores)
+            return (f"O XML informa {ids}, mas não traz descrição comercial suficiente para identificar o item. "
+                    "Confirmar o nome do produto no catálogo ou na ficha do fabricante.")
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -144,6 +203,8 @@ def classificar_nota(row: dict, regras: Regras, produtor: Produtor, xml: dict | 
     produto = str(row.get("produto") or "")
     cfop = so_digitos(row.get("cfop"))[:4]
     res = _classificar(tipo, natureza, produto, cfop, row, regras, produtor, xml)
+    if res.classif == "VERDE" and "DEDU" not in normalizar(res.motivo):
+        res.motivo += " Finalidade rural não implica dedutibilidade automática; analisar separadamente."
 
     status = str(row.get("status") or "")
     t_canc = regras.achar("cancelado", status)
@@ -173,12 +234,36 @@ def _classificar(tipo, natureza, produto, cfop, row, regras, produtor, xml) -> R
 
     # ---- Sinais por termos ------------------------------------------------
     emitente = str(row.get("emitente") or "")
+    itens_xml = (xml or {}).get("itens", [])
+    if itens_xml:
+        detalhes = []
+        ncms_xml = set()
+        for item in itens_xml:
+            descricao = str(item.get("descricao") or "").strip()
+            codigo = str(item.get("codigo") or "").strip()
+            if descricao or codigo:
+                detalhes.append(" ".join(parte for parte in (descricao, codigo) if parte))
+            ncm_item = so_digitos(item.get("ncm"))
+            if len(ncm_item) == 8:
+                ncms_xml.add(ncm_item)
+        if detalhes:
+            produto = " ; ".join(parte for parte in (produto, *detalhes) if parte)
+        if not row.get("ncm") and len(ncms_xml) == 1:
+            row = {**row, "ncm": ncms_xml.pop()}
+    ncm = so_digitos(row.get("ncm"))
+    ncm_rural = next((prefixo for prefixo in regras.dados.get("ncm_rural", [])
+                      if ncm.startswith(prefixo)), None)
     texto_serv = f"{produto} | {natureza}"
     texto_total = f"{produto} | {natureza} | {emitente}"
     pessoal = (regras.achar("pessoal_produto", produto) or regras.achar("pessoal_servico", texto_serv))
     if pessoal and regras.achar("pessoal_excecoes", texto_serv):
         pessoal = None
-    rural = regras.achar("rural_produto", produto) or regras.achar("rural_servico", texto_serv)
+    rural = (regras.achar("rural_produto", produto) or regras.achar("rural_servico", texto_serv)
+             or (f"NCM {ncm_rural}" if ncm_rural else None))
+    rural_item = rural
+    local_rural = _local_rural_explicito(texto_serv)
+    if local_rural:
+        rural = rural or "destinação rural explícita"
 
     # Leilões são atividades rurais; marcas de máquinas tornam banco/tapete peça de maquinário.
     marca_maquina = re.search(
@@ -211,6 +296,36 @@ def _classificar(tipo, natureza, produto, cfop, row, regras, produtor, xml) -> R
     if nitrato_humano:
         return _r("VERMELHO", "Nitrato saborizado para consumo/suplementação humana (não insumo agrícola).")
 
+    n_total = normalizar(texto_total)
+    servico_veicular = re.search(
+        r"(?<![A-Z0-9])(PELICULA|INSULFILM|PPF|FILME AUTOMOTIVO|ACESSORIO AUTOMOTIVO|"
+        r"PECA AUTOMOTIVA|ESTETICA AUTOMOTIVA|VITRIFICACAO|CRISTALIZACAO)(?![A-Z0-9])",
+        n_total,
+    )
+    veiculo_pessoal = re.search(
+        r"(?<![A-Z0-9])(CARRO DE PASSEIO|CARRO PARTICULAR|AUTOMOVEL PARTICULAR|"
+        r"VEICULO PARTICULAR|VEICULO DE PASSEIO|PORSCHE|911 CARRERA)(?![A-Z0-9])",
+        n_total,
+    )
+    veiculo_rural = re.search(
+        r"(?<![A-Z0-9])(TRATOR|MAQUINA AGRICOLA|VEICULO AGRICOLA|COLHEITADEIRA|"
+        r"PULVERIZADOR|IMPLEMENTO AGRICOLA)(?![A-Z0-9])",
+        n_total,
+    )
+    if servico_veicular and not veiculo_pessoal and not veiculo_rural and not rural_item:
+        item = servico_veicular.group(0).lower()
+        return _r("LARANJA", f"Item automotivo identificado ({item}). {_pergunta_destinacao(texto_total)}",
+                  confirmavel=(tipo != "nfse"))
+
+    if local_rural and not pessoal and not servico_veicular:
+        return _r(
+            "VERDE",
+            f"Serviço/obra expressamente destinado a {local_rural.lower()}; finalidade rural identificada. "
+            "A dedutibilidade deve ser analisada separadamente.",
+            rural_essencial=True,
+            destinacao_rural_explicita=True,
+        )
+
     if pessoal and rural and not tapete_banco_maquina:
         return _r("LARANJA", f"Divergência: termos pessoais ('{pessoal}') e rurais ('{rural}') na mesma nota.")
 
@@ -218,11 +333,13 @@ def _classificar(tipo, natureza, produto, cfop, row, regras, produtor, xml) -> R
         return _r("VERMELHO", f"Despesa pessoal direta (termo: {pessoal_direto}).")
 
     if rural_explicitamente and not (nunca_rural and not rural):
-        essencial = bool(regras.achar("rural_produto", produto) or tapete_banco_maquina)
-        essencial = essencial and bool(re.search(
+        essencial = bool(ncm_rural) or (
+            bool(regras.achar("rural_produto", produto) or tapete_banco_maquina)
+            and bool(re.search(
             r"(?<![A-Z0-9])(FERTILIZ|UREIA|ADUBO|DEFENSIVO|HERBICIDA|INSETICIDA|FUNGICIDA|GADO|BOVIN|BOI|VACA|NOVILHA|BEZERRO|TOURO|TRATOR|PECA DE TRATOR|PNEU AGRICOLA|OLEO HIDRAULICO)",
             normalizar(texto_total),
-        ))
+            ))
+        )
         extra = " Confirmar vínculo com a atividade." if tipo == "nfse" else ""
         return _r("VERDE", f"Relacionado à atividade rural (termo: {rural or 'vínculo agropecuário'}). {(produto or natureza)[:60]}.{extra}",
                   rural_essencial=essencial)
@@ -253,14 +370,18 @@ def _classificar(tipo, natureza, produto, cfop, row, regras, produtor, xml) -> R
         marc = regras.achar("marcadores_rurais", f"{produto} {natureza}")
         if marc:
             return _r("VERDE", f"Item de uso misto ('{amb}') com indício rural ('{marc}'). {produto[:60]}.")
-        return _r("LARANJA", f"Uso misto ('{amb}') sem indício claro de finalidade rural: {(produto or natureza)[:70]}.",
+        return _r("LARANJA", f"Item identificado ({amb.lower()}). {_pergunta_destinacao(texto_serv)}",
                   confirmavel=(tipo != "nfse"))
 
+    identificacao_pendente = _xml_identificacao_pendente(xml)
+    if identificacao_pendente:
+        return _r("LARANJA", identificacao_pendente, confirmavel=(tipo != "nfse"))
+
     if tipo == "nfse":
-        return _r("LARANJA", f"Serviço NFSe – finalidade não clara. {natureza[:80]}")
+        return _r("LARANJA", f"Serviço identificado: {natureza[:70]}. {_pergunta_destinacao(texto_serv)}")
     if produto and len(produto) > 3:
-        return _r("LARANJA", f"Descrição insuficiente ou uso misto: {produto[:70]}")
-    return _r("LARANJA", f"Informações insuficientes. Natureza: {natureza[:70]}")
+        return _r("LARANJA", f"Item descrito como '{produto[:70]}'. Confirmar onde ou em qual atividade foi utilizado.")
+    return _r("LARANJA", f"Descrição do item ausente ou insuficiente. Informar o produto/serviço completo e sua aplicação.")
 
 
 def _frete(row, produtor: Produtor, xml: dict | None) -> Resultado:
@@ -283,8 +404,10 @@ def aplicar_endereco(res: Resultado, tipo_end: str, origem: str, addr: str) -> R
     ref = f" Endereço ({origem}): {addr[:80]}" if addr else ""
     if res.classif == "VERDE":
         if tipo_end == "PESSOAL":
-            if res.rural_essencial:
-                res.motivo += f" Endereço do {origem} é residencial, mas o produto é essencialmente rural e foi mantido como verde.{ref}"
+            if res.rural_essencial or res.destinacao_rural_explicita:
+                fundamento = ("a destinação rural expressa no documento" if res.destinacao_rural_explicita
+                              else "o produto é essencialmente rural")
+                res.motivo += f" Endereço do {origem} é residencial, mas {fundamento} foi mantida.{ref}"
                 return res
             return _r("VERMELHO", f"Endereço do {origem} é RESIDENCIAL – não é despesa da propriedade (era rural: {res.motivo}).{ref}")
         if tipo_end == "FAZENDA":

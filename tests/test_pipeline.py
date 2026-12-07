@@ -62,6 +62,29 @@ def test_evento_nao_sobrescreve_nota_e_duplicados_sao_listados():
     assert len(idx.docs) == 1 and idx.duplicados == ["b.xml"] and idx.erros == ["x.xml"]
 
 
+def test_xml_identifica_item_com_codigo_comercial_sem_descricao_na_planilha(cfg):
+    xml = nfe_xml(CH1, xml_item={
+        "codigo": "FORTADO-VL-NEW-SKU",
+        "descricao": "Capsula de cafe Nespresso Fortado Gran Lungo",
+        "ncm": "21069090",
+        "gtin": "7890000000000",
+    })
+    g, _ = rodar([nota("PRODUTO SEM DESCRICAO")], [("produto.xml", xml)], cfg)
+    assert len(g["VERMELHO"]) == 1
+    assert "pessoal" in g["VERMELHO"][0]["motivo"].lower()
+
+
+def test_ncm_do_item_xml_pode_identificar_insumo_rural(cfg):
+    xml = nfe_xml(CH1, xml_item={
+        "codigo": "FERT-01",
+        "descricao": "Produto",
+        "ncm": "31010000",
+    })
+    g, _ = rodar([nota("ITEM SEM DESCRICAO")], [("insumo.xml", xml)], cfg)
+    assert len(g["VERDE"]) == 1
+    assert "dedutibilidade" in g["VERDE"][0]["motivo"].lower()
+
+
 def test_cte_tomador_via_xml(cfg):
     linha = nota("", natureza="PRESTACAO DE SERVICO DE TRANSPORTE", tipo="cte", chave=CH2, dest="TERCEIRO", cpf="99988877766")
     g, _ = rodar([linha], [("c.xml", cte_xml(CH2, toma="0"))], cfg)       # toma = remetente = produtor

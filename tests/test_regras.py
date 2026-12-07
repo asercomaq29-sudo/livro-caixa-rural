@@ -1,7 +1,7 @@
 import pytest
 
 from livro_caixa.planilha import detectar_colunas
-from livro_caixa.regras import Produtor, carregar_regras, classificar_nota
+from livro_caixa.regras import Enderecos, Produtor, aplicar_endereco, carregar_regras, classificar_nota
 from tests.conftest import CAB
 
 R = carregar_regras()
@@ -113,7 +113,7 @@ def test_leilao_e_peca_maquina():
     ("STREAMING", "STREAMING LTDA", "VERMELHO"),
     ("BICICLETA", "", "VERMELHO"),
     ("PIZZA GRANDE", "PIZZARIA CENTRAL", "VERMELHO"),
-    ("INSULFILM AUTOMOTIVO", "VITRIFICACAO", "VERMELHO"),
+    ("INSULFILM AUTOMOTIVO", "VITRIFICACAO", "LARANJA"),
     ("CURRAL PARA BOVINOS", "", "VERDE"),
     ("CAMARA DE AR AGRICOLA TR15", "", "VERDE"),
     ("CALC AGRICOLA", "", "VERDE"),
@@ -138,7 +138,7 @@ def test_emitente_laboratorio_rural():
     ("STREAMING PREMIUM", "NETFLIX", "VERMELHO"),
     ("CAMISETA ESPORTIVA", "LOJA DE ESPORTES", "VERMELHO"),
     ("BICICLETA DE PASSEIO", "", "VERMELHO"),
-    ("FILME PPF PARA VEICULO", "ESTETICA AUTOMOTIVA", "VERMELHO"),
+    ("FILME PPF PARA VEICULO", "ESTETICA AUTOMOTIVA", "LARANJA"),
     ("SOFA PARA SALA", "", "VERMELHO"),
     ("TELEVISAO 55 POLEGADAS", "", "VERMELHO"),
 ])
@@ -176,8 +176,8 @@ def test_ecommerce_sem_descricao_pessoal(emitente, produto):
     ("EXAME LABORATORIAL", "LABORATORIO CLINICO"),
     ("PROCEDIMENTO DERMATOLOGICO", "CLINICA DE ESTETICA"),
     ("ESCLEROTERAPIA", "CLINICA DE VEIAS"),
-    ("FILME PPF PARA VEICULO", "ESTETICA AUTOMOTIVA"),
-    ("INSTALACAO DE INSULFILM", "OFICINA DE PELICULAS"),
+    ("FILME PPF PARA VEICULO PARTICULAR", "ESTETICA AUTOMOTIVA"),
+    ("INSTALACAO DE INSULFILM EM CARRO DE PASSEIO", "OFICINA DE PELICULAS"),
     ("BICICLETA DE PASSEIO", "LOJA ESPORTIVA"),
     ("TENIS ESPORTIVO", "LOJA ESPORTIVA"),
     ("CAMISETA E CALCA", "LOJA DE ROUPAS"),
@@ -199,7 +199,7 @@ def test_classificacao_direta_pessoal(produto, emitente):
     ("VISTORIA VEICULAR", "ISO INSPECOES", "VERMELHO"),
     ("PORSCHE 911 CARRERA GTS", "MRH", "VERMELHO"),
     ("G4 VALET SERVICO AUTOMOTIVO", "G4 VALET", "VERMELHO"),
-    ("APLICACAO DE PELICULA", "ESTETICA AUTOMOTIVA", "VERMELHO"),
+    ("APLICACAO DE PELICULA", "ESTETICA AUTOMOTIVA", "LARANJA"),
     ("OBRA NA FAZENDA OLHOS D AGUA", "BARRA PROJETOS", "VERDE"),
 ])
 def test_casos_reais_v17(produto, emitente, esperado):
@@ -219,6 +219,87 @@ def test_nitrato_humano_saborizado(produto, emitente):
     r = classificar_nota(row, R, P)
     assert r.classif == "VERMELHO"
     assert r.solicitar == "NÃO"
+
+
+@pytest.mark.parametrize("produto", [
+    "PAO DE MEL PROTEICO",
+    "FORTADO VL NEW SKU",
+    "CAPSULA NESPRESSO FORTADO",
+])
+def test_identificacao_comercial_pessoal_sem_confirmacao(produto):
+    r = classificar_nota({
+        "produto": produto, "natureza": "COMPRA", "cfop": "5102", "tipo": "nfe",
+        "destinatario": "JOAO DA SILVA", "cpf": "11122233344",
+    }, R, P)
+    assert (r.classif, r.solicitar) == ("VERMELHO", "NÃO")
+
+
+@pytest.mark.parametrize(("produto", "pergunta"), [
+    ("BOMBA HIDRAULICA", "qual equipamento"),
+    ("PELICULA AUTOMOTIVA", "qual veículo"),
+    ("PECA AUTOMOTIVA", "qual veículo"),
+    ("PORTA DE ALUMINIO", "qual imóvel"),
+    ("CERTIFICADO DIGITAL A3", "qual finalidade"),
+    ("MANUTENCAO DE MAQUINA", "equipamento, instalação ou local"),
+])
+def test_duvida_identifica_dado_especifico_ausente(produto, pergunta):
+    resultado = classificar_nota({
+        "produto": produto, "natureza": "COMPRA", "cfop": "5102", "tipo": "nfe",
+        "destinatario": "JOAO DA SILVA", "cpf": "11122233344",
+    }, R, P)
+    assert resultado.classif == "LARANJA"
+    assert pergunta in resultado.motivo
+
+
+def test_veiculo_classificado_pela_destinacao_identificada():
+    pessoal = classificar_nota({
+        "produto": "APLICACAO DE PELICULA EM VEICULO PARTICULAR", "natureza": "SERVICO",
+        "cfop": "5102", "tipo": "nfe", "destinatario": "JOAO DA SILVA", "cpf": "11122233344",
+    }, R, P)
+    rural = classificar_nota({
+        "produto": "INSULFILM APLICADO EM TRATOR", "natureza": "SERVICO",
+        "cfop": "5102", "tipo": "nfe", "destinatario": "JOAO DA SILVA", "cpf": "11122233344",
+    }, R, P)
+    assert pessoal.classif == "VERMELHO"
+    assert rural.classif == "VERDE"
+
+
+def test_servico_destinado_a_fazenda_e_rural_sem_afirmar_dedutibilidade():
+    descricoes = [
+        "OBRA DE MODIFICACAO DA REDE ELETRICA EXPRESSAMENTE DESTINADA AO ATENDIMENTO DE UMA FAZENDA",
+        "MANUTENCAO DE EQUIPAMENTO EM INSTALACAO PRODUTIVA RURAL",
+    ]
+    resultados = [classificar_nota({
+        "produto": "", "natureza": descricao, "cfop": "5102", "tipo": "nfse",
+        "destinatario": "JOAO DA SILVA", "cpf": "11122233344",
+    }, R, P) for descricao in descricoes]
+    resultado = resultados[0]
+    mantido = aplicar_endereco(resultado, "PESSOAL", "tomador", "RUA DAS FLORES")
+    assert mantido.classif == "VERDE"
+    assert mantido.destinacao_rural_explicita
+    assert "dedutibilidade deve ser analisada separadamente" in mantido.motivo
+    assert all(r.classif == "VERDE" for r in resultados)
+
+
+def test_ncm_da_nfe_ajuda_a_identificar_produto_rural():
+    resultado = classificar_nota({
+        "produto": "ITEM SEM DESCRICAO", "natureza": "COMPRA", "ncm": "",
+        "cfop": "5102", "tipo": "nfe", "destinatario": "JOAO DA SILVA", "cpf": "11122233344",
+    }, R, P, xml={"itens": [{"codigo": "FERT-01", "descricao": "ITEM SEM DESCRICAO",
+                             "ncm": "31010000", "gtin": "SEM GTIN"}]})
+    assert resultado.classif == "VERDE"
+
+
+def test_codigo_e_gtin_sem_descricao_pedem_identificacao_especifica():
+    resultado = classificar_nota({
+        "produto": "PRODUTO SEM DESCRICAO", "natureza": "COMPRA", "ncm": "",
+        "cfop": "5102", "tipo": "nfe", "destinatario": "JOAO DA SILVA", "cpf": "11122233344",
+    }, R, P, xml={"itens": [{"codigo": "SKU-987654", "descricao": "", "ncm": "12345678",
+                             "gtin": "7890000000000"}]})
+    assert resultado.classif == "LARANJA"
+    assert "código comercial 'SKU-987654'" in resultado.motivo
+    assert "GTIN 7890000000000" in resultado.motivo
+    assert "catálogo ou na ficha do fabricante" in resultado.motivo
 
 
 def test_cancelada_mantem_linha_e_nao_solicita():

@@ -101,12 +101,24 @@ def _parse_nfe(root) -> dict | None:
     dest = inf.find("dest")
     entrega = inf.find("entrega")  # só 'entrega': 'retirada' é local do vendedor, não do comprador
     end_entrega = _endereco(entrega) if entrega is not None and _t(entrega, "xLgr") else None
+    itens = []
+    for det in inf.findall("det"):
+        prod = det.find("prod")
+        if prod is None:
+            continue
+        itens.append({
+            "codigo": _t(prod, "cProd"),
+            "descricao": _t(prod, "xProd"),
+            "ncm": _t(prod, "NCM"),
+            "gtin": _t(prod, "cEAN") or _t(prod, "cEANTrib"),
+        })
     return {
         "chave": chave, "tipo_doc": "nfe",
         "data": _data(_t(inf.find("ide"), "dhEmi") or _t(inf.find("ide"), "dEmi")),
         "dest_nome": _t(dest, "xNome"), "dest_doc": _t(dest, "CPF") or _t(dest, "CNPJ"),
         "end_dest": _endereco(dest.find("enderDest") if dest is not None else None),
         "end_entrega": end_entrega,
+        "itens": itens,
         "tomador": None,
     }
 

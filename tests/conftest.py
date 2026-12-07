@@ -31,14 +31,20 @@ def planilha_bytes(linhas, cab=CAB, linhas_antes=0):
     return buf
 
 
-def nfe_xml(chave, rua="RUA DAS FLORES", bairro="CENTRO", entrega=None, dh="2026-03-10T10:00:00-03:00", cep="38400000"):
+def nfe_xml(chave, rua="RUA DAS FLORES", bairro="CENTRO", entrega=None, dh="2026-03-10T10:00:00-03:00",
+            cep="38400000", xml_item=None):
     ent = ""
     if entrega:
         ent = f"<entrega><CPF>11122233344</CPF><xLgr>{entrega}</xLgr><nro>S/N</nro><xBairro>ZONA RURAL</xBairro><xMun>X</xMun><UF>MG</UF></entrega>"
+    det = ""
+    if xml_item:
+        det = (f"<det nItem=\"1\"><prod><cProd>{xml_item.get('codigo', '')}</cProd>"
+               f"<xProd>{xml_item.get('descricao', '')}</xProd><NCM>{xml_item.get('ncm', '')}</NCM>"
+               f"<cEAN>{xml_item.get('gtin', 'SEM GTIN')}</cEAN></prod></det>")
     return f"""<?xml version="1.0"?><nfeProc xmlns="http://www.portalfiscal.inf.br/nfe"><NFe><infNFe Id="NFe{chave}">
 <ide><dhEmi>{dh}</dhEmi></ide><emit><xNome>FORNECEDOR</xNome></emit>
 <dest><CPF>11122233344</CPF><xNome>JOAO DA SILVA</xNome><enderDest><xLgr>{rua}</xLgr><nro>10</nro><xBairro>{bairro}</xBairro><xMun>UBERLANDIA</xMun><UF>MG</UF><CEP>{cep}</CEP></enderDest></dest>
-{ent}</infNFe></NFe></nfeProc>""".encode()
+{ent}{det}</infNFe></NFe></nfeProc>""".encode()
 
 
 def cte_xml(chave, toma="3", dest_doc="99988877766", rem_doc="11122233344"):

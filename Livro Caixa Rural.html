@@ -333,12 +333,12 @@ const rng=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(String(i));return o};
 const R={
 canc:L("CANCEL*|DENEG*|INUTILIZ*"),freteN:L("TRANSPORTE*|FRETE*|CARRETO*"),
 remN:L("REMESSA*|RETORNO*|DEMONSTRACAO|BONIFICACAO|DOACAO|SIMPLES FATURAMENTO|SIMPLES FAT|ENTREGA FUTURA|DEVOLUCAO|DEV"),
-pesP:L("VESTIDO*|SAIA|BLUSA*|CAMISETA*|SUETER*|CASACO*|CALCA|CALCAS|LEGGING*|SUTIA*|ROUPA*|ROUPAO|VESTUARIO|CALCADO*|TENIS|MEIAS|COSMETICO*|SHAMPOO*|CREME|PERFUME*|JOIA*|PULSEIRA*|COLCHA*|TAPETE*|ABAJUR*|SOFA*|MOVEIS|VASO EM VIDRO|OLEO DE COZINHA|CAMISA*|SAPATO*|SANDALIA*|CHINELO*|BOLSA*|MOCHILA*|PANELA*|COPO*|PRATO*|LIQUIDIFICADOR*|AIR FRYER|FRITADEIRA*|CAFETEIRA*|LENCOL|LENCOIS|TOALHA*|TRAVESSEIRO*|SABONETE*|FRALDA*|BRINQUEDO*|FONE DE OUVIDO|FONES DE OUVIDO|BICICLETA*|BIKE|SAPATILHA*|MOCASSIM*|CHOCOLATE*|BOMBOM|BISCOITO*|BOLACHA*|REFRIGERANTE*|CERVEJA*|VINHO*|WHISKY|VODKA|PIZZA*|HAMBURGUER*|SORVETE*|SUPLEMENTO ALIMENTAR*|PROTEINA*|ACADEMIA*|MUSCULACAO*|NATACAO*|PATINS*|PATINETE*|SKATE*|CHUTEIRA*|UNIFORME ESPORTIVO*|AUTOMOVEL*|VEICULO DE PASSEIO*|SEGURO DE CARRO*|OFICINA AUTOMOTIVA*|ACESSORIO AUTOMOTIVO*|PPF|TELEVISOR*|VIDEO GAME*|CONSOLE*|HOME THEATER*|ELETRONICO PESSOAL*|REFORMA RESIDENCIAL*|DECORACAO*|PAPEL DE PAREDE*|MOBILIA*|MOVEIS RESIDENCIAIS*"),
+pesP:L("VESTIDO*|SAIA|BLUSA*|CAMISETA*|SUETER*|CASACO*|CALCA|CALCAS|LEGGING*|SUTIA*|ROUPA*|ROUPAO|VESTUARIO|CALCADO*|TENIS|MEIAS|COSMETICO*|SHAMPOO*|CREME|PERFUME*|JOIA*|PULSEIRA*|COLCHA*|TAPETE*|ABAJUR*|SOFA*|MOVEIS|VASO EM VIDRO|OLEO DE COZINHA|CAMISA*|SAPATO*|SANDALIA*|CHINELO*|BOLSA*|MOCHILA*|PANELA*|COPO*|PRATO*|LIQUIDIFICADOR*|AIR FRYER|FRITADEIRA*|CAFETEIRA*|LENCOL|LENCOIS|TOALHA*|TRAVESSEIRO*|SABONETE*|FRALDA*|BRINQUEDO*|FONE DE OUVIDO|FONES DE OUVIDO|BICICLETA*|BIKE|SAPATILHA*|MOCASSIM*|CHOCOLATE*|BOMBOM|BISCOITO*|BOLACHA*|PAO DE MEL*|FORTADO VL*|NESPRESSO FORTADO*|CAPSULA DE CAFE*|REFRIGERANTE*|CERVEJA*|VINHO*|WHISKY|VODKA|PIZZA*|HAMBURGUER*|SORVETE*|SUPLEMENTO ALIMENTAR*|PROTEINA*|ACADEMIA*|MUSCULACAO*|NATACAO*|PATINS*|PATINETE*|SKATE*|CHUTEIRA*|UNIFORME ESPORTIVO*|AUTOMOVEL*|VEICULO DE PASSEIO*|SEGURO DE CARRO*|OFICINA AUTOMOTIVA*|ACESSORIO AUTOMOTIVO*|PPF|TELEVISOR*|VIDEO GAME*|CONSOLE*|HOME THEATER*|ELETRONICO PESSOAL*|REFORMA RESIDENCIAL*|DECORACAO*|PAPEL DE PAREDE*|MOBILIA*|MOVEIS RESIDENCIAIS*"),
 pesS:L("DESIGN +|SOBRANCELHA*|EPILACAO|ESTETICA|BELEZA|PSICOLOG*|CIRURGIA*|CONSULTA MEDICA|ANESTESIOLOGIA|ODONTOLOG*|HOSPEDAGEM|HOSPESDAGEM|RESIDENCIAL"),
 pesX:L("VETERINAR*|ANIMAL*|ANIMAIS|BOVIN*|SUIN*|EQUIN*|GADO"),
 rurP:L("DEFENSIVO*|HERBICIDA*|INSETICIDA*|FUNGICIDA*|SEMENTE*|SEM SOJA|SEM MILHO|SEM SORGO|FERTILIZANT*|FERT|UREIA|ADUBO*|RACAO|RACOES|VERMIFUGO*|CARRAPATICIDA*|ARAME FARPADO|ARAME OVALADO|ARAME LISO|CERCA ELETRICA|ELETRIFICADOR*|MOURAO*|IRRIGACAO|PIVO|TRATOR*|ESCARIFICADORA*|MOTOSSERRA*|NEMATOIDE*|ROUNDUP|GLIFOSATO|GLUFOSINATO|ABAMECTIN*|IMAZETAPIR|FLUMIOXAZINA|BIFENTRINA|AGROPECUAR*|AGRICOLA*|ACARICIDA*|NEMATICIDA*|AGROQUIMICO*|FORMICIDA*|BIOESTIMULANTE*|INOCULANTE*|ADUBACAO|CORRETIVO*|CALAGEM|MAGNESIO*|NITRATO*|FOSFATO*|POTASSIO*|SUPERFOSFATO*|NPK|MAP|KCL|ENXOFRE|BORO|SULFATO DE|DOLOMITICO*|CALC AGR|GADO*|BOVINO*|BOI|BOIS|VACA|VACAS|NOVILHO*|NOVILHA*|GARROTE*|TOURO*|TOURINHO*|SUINO*|OVINO*|CAPRINO*|EQUINO*|FENO|SILAGEM|SAL MINERAL|SUPLEMENTO MINERAL*|SUPLEMENTO BOVINO*|SUPLEMENTO ANIMAL*|EMBRIAO*|EMBRIOES|SEMEN BOVINO|CAROCO DE ALGODAO|SULFATO DE AMONIO|SULFATO DE COBRE|CALCARIO|GESSO AGRICOLA|MICRONUTRIENTE*|BEZERRO*|NOVILHA*|BRINCO PARA GADO|ORDENHA*|CURRAL|COCHO*|BEBEDOURO PARA GADO|FORMIGUICIDA*|ADJUVANTE*|ESPALHANTE"),
 rurS:L("OBRA NA FAZENDA*|CONSTRUCAO NA FAZENDA*|SERVICO NA FAZENDA*|FAZENDA OLHOS D AGUA*|NEMATOIDE*|ANALISE DE SOLO|ANALISE FOLIAR|AGROPECUAR*|AGRICOLA*|CONCRETAGEM|SOLDA*|ESCORAMENTO|PLANO TECNICO|COORDENADAS GEODESICAS|GEORREFERENCIAMENTO|OBRA DE ALVENARIA|ESOCIAL|PGR|PCMSO|VETERINAR*|BOVINOCULTURA|PECUARIA|ZOOTECN*|INSEMINACAO*|LEITEIRA|MASTITE|BEZERRA*"),
-ambP:L("PNEU*|CAMARA DE AR|CAMARAS DE AR|SELANTE PARA PNEU*|PASTILHA*|AMORTECEDOR*|FILTRO*|MANGUEIRA*|RETENTOR*|EMBREAGEM|GRAXA|ALTERNADOR*|RADIADOR*|TURBINA*|FREIO*|SUSPENSAO|PARA CHOQUE|PARA-CHOQUE|PARA-CHOQ|REBITE*|AUTOPECA*|COMBUSTIVEL*|GASOLINA*|DIESEL|ETANOL|OLEO*|LUBRIFICANTE*|BATERIA*|MOTOR*|BOMBA*|CIMENTO|TIJOLO*|BLOCO*|CONCRETO|ARGAMASSA|TINTA*|ESMALTE|TUBO*|FERRO|ACO|METALON|BARRA CHATA|BARRA COBRE|CABO*|TRANSFORMADOR*|CONDENSADORA*|SOLDAS|PECA*|ROLAMENTO*|CORREIA*|ACOPLAMENTO*|LENHA|VACINA*|MEDICAMENTO*|REMEDIO*|MILHO|SORGO|SOJA|PROTETIVO*|RELOGIO*|ARAME*|CERCA*"),
+ambP:L("PNEU*|CAMARA DE AR|CAMARAS DE AR|SELANTE PARA PNEU*|PASTILHA*|AMORTECEDOR*|FILTRO*|MANGUEIRA*|RETENTOR*|EMBREAGEM|GRAXA|ALTERNADOR*|RADIADOR*|TURBINA*|FREIO*|SUSPENSAO|PARA CHOQUE|PARA-CHOQUE|PARA-CHOQ|REBITE*|AUTOPECA*|COMBUSTIVEL*|GASOLINA*|DIESEL|ETANOL|OLEO*|LUBRIFICANTE*|BATERIA*|MOTOR*|BOMBA*|CIMENTO|TIJOLO*|BLOCO*|CONCRETO|ARGAMASSA|PORTA*|MATERIAL DE CONSTRUCAO*|MATERIAL ELETRICO*|CERTIFICADO DIGITAL*|TINTA*|ESMALTE|TUBO*|FERRO|ACO|METALON|BARRA CHATA|BARRA COBRE|CABO*|TRANSFORMADOR*|CONDENSADORA*|SOLDAS|PECA*|ROLAMENTO*|CORREIA*|ACOPLAMENTO*|LENHA|VACINA*|MEDICAMENTO*|REMEDIO*|MILHO|SORGO|SOJA|PROTETIVO*|RELOGIO*|ARAME*|CERCA*"),
 ambS:L("MANUTENCAO*|REFORMA*|REPARO*|CONSERTO*|LABORATORIAL|ANALISE*|OBRA*"),
 marc:L("VETERINAR*|BOVIN*|SUIN*|EQUIN*|GADO|ANIMAL*|ANIMAIS|TRATOR*|COLHEITADEIRA*|PULVERIZADOR*|PLANTADEIRA*|IMPLEMENTO*|AGRICOLA*|PIVO|IRRIGACAO"),
 pesF:L("AR CONDICIONADO|CELULAR|SMARTPHONE|IPHONE|TELEVISAO|TELEVISOR*|SMART TV|GELADEIRA|FOGAO|MICROONDAS|MICRO ONDAS|JOIA*"),
@@ -364,7 +364,7 @@ ncmRural:["2510","2521","2522","0102","2302","2303","2304","2308","1201","1005",
 cfopFrete:new Set([...rng(5351,5359),...rng(6351,6359)]),
 cfopRem:new Set([...rng(5901,5917),"5922","5923",...rng(6901,6917),"6922","6923"])};
 const SOL={VERDE:"SIM",AMARELO:"NÃO",VERMELHO:"NÃO",AZUL:"NÃO",LARANJA:"VERIFICAR"};
-const mk=(c,m,s,pr,core)=>({c,s:s||SOL[c],m,pr:!!pr,core:!!core});
+const mk=(c,m,s,pr,core,dest)=>({c,s:s||SOL[c],m,pr:!!pr,core:!!core,dest:!!dest});
 
 /* ---------- produtor e endereço ---------- */
 function eh(P,nome,doc){const a=D(P.doc),b=D(doc);if(a&&b)return a===b;
@@ -380,6 +380,25 @@ function frete(row,P,doc){const t=doc&&doc.tomador,te=t?eh(P,t.nome,t.doc):null,
  if(de)return mk("AZUL","Frete: destinatário é o produtor – verificar tomador."+(t?" Tomador no XML: "+t.nome+".":" XML do CTe não disponível para ver o tomador."),"VERIFICAR");
  if(de===false||te===false)return mk("AZUL","Frete: "+(te===false?"destinatário e tomador são terceiros":"destinatário é terceiro")+". Em regra não solicitar.","NÃO");
  return mk("AZUL","Frete: produtor não configurado – verificar tomador.","VERIFICAR")}
+function localRuralExplicito(txt){const n=N(txt);
+ const serv=/(?<![A-Z0-9])(OBRA|CONSTRUCAO|MODIFICACAO|INSTALACAO|MANUTENCAO|REFORMA|REPARO|SERVICO|ATENDIMENTO|REDE ELETRICA)(?![A-Z0-9])/.test(n);
+ const loc=/(?<![A-Z0-9])(FAZENDA|PROPRIEDADE RURAL|IMOVEL RURAL|ZONA RURAL|AREA RURAL|SITIO|CHACARA|INSTALACAO PRODUTIVA|UNIDADE PRODUTIVA RURAL|ATIVIDADE RURAL|CRIACAO DE ANIMAIS)(?![A-Z0-9])/.exec(n);
+ return serv&&loc?loc[0]:null}
+function perguntaDestino(txt){const n=N(txt);
+ if(/(?<![A-Z0-9])(BOMBA HIDRAULICA|BOMBA)(?![A-Z0-9])/.test(n))return"Confirmar em qual equipamento a bomba foi instalada ou utilizada.";
+ if(/(?<![A-Z0-9])(PELICULA|INSULFILM|PPF|FILME AUTOMOTIVO|ACESSORIO AUTOMOTIVO|PECA AUTOMOTIVA)(?![A-Z0-9])/.test(n))return"Confirmar em qual veículo a película, peça ou acessório foi aplicado/instalado.";
+ if(/(?<![A-Z0-9])(PORTA|CIMENTO|TIJOLO|CONCRETO|ARGAMASSA|MATERIAL DE CONSTRUCAO|MATERIAL ELETRICO)(?![A-Z0-9])/.test(n))return"Confirmar em qual imóvel, instalação ou equipamento o material foi aplicado.";
+ if(/(?<![A-Z0-9])CERTIFICADO DIGITAL(?![A-Z0-9])/.test(n))return"Confirmar para qual finalidade e atividade o certificado digital é utilizado.";
+ if(/(?<![A-Z0-9])(MANUTENCAO|REFORMA|REPARO|CONSERTO|REVISAO|OBRA)(?![A-Z0-9])/.test(n))return"Identificar o equipamento, instalação ou local atendido pelo serviço.";
+ if(/(?<![A-Z0-9])(BOMBA|PECA|MATERIAL|EQUIPAMENTO)(?![A-Z0-9])/.test(n))return"Informar em qual equipamento ou local o item foi utilizado.";
+ return"Confirmar onde ou em qual atividade o item foi utilizado."}
+function identificacaoXmlPendente(doc){const genericas=new Set(["","PRODUTO","ITEM","PRODUTO SEM DESCRICAO","ITEM SEM DESCRICAO","VENDA DE MERCADORIA","DIVERSOS"]);
+ for(const i of doc&&Array.isArray(doc.itens)?doc.itens:[]){const d=N(i.descricao);if(!genericas.has(d)&&d.length>3)continue;
+  const ids=[];if(i.codigo)ids.push("código comercial '"+i.codigo+"'");
+  const ncm=D(i.ncm);if(ncm)ids.push("NCM "+ncm);
+  if(i.gtin&&N(i.gtin)!=="SEM GTIN")ids.push("GTIN "+i.gtin);
+  if(ids.length)return"O XML informa "+ids.join(", ")+", mas não traz descrição comercial suficiente para identificar o item. Confirmar o nome do produto no catálogo ou na ficha do fabricante."}
+ return null}
 function cls1(tipo,nat,prod,cfop,row,P,doc){
  if(tipo==="cte"||R.cfopFrete.has(cfop)||(tipo==="nfse"&&hit(R.freteN,nat)))return frete(row,P,doc);
  let t=hit(R.remN,nat);
@@ -408,10 +427,19 @@ function cls1(tipo,nat,prod,cfop,row,P,doc){
  let pes=hit(R.pesP,prod)||hit(R.pesS,ts);if(pes&&hit(R.pesX,ts))pes=null;
  if(pes&&/BORRACHA|LONA|INDUSTRIAL|HIDRAULIC/.test(N(prod)))pes=null;
  if(pes&&hit(R.ambPes,pes)&&(hit(R.emitAgro,row.emitente)||hit(R.emitMaq,row.emitente)||hit(R.maqR,ts)))pes=null;
- const core=hit(R.rurP,prod)||(ncmR?"NCM "+ncmR:null)||npk,
-  rur=core||hit(R.rurS,ts);
+ const core=hit(R.rurP,prod)||(ncmR?"NCM "+ncmR:null)||npk;
+ let rur=core||hit(R.rurS,ts);
+ const ruralItem=rur;
  const direto=hit(R.pesD,tse);
- if(direto&&!core&&!ncmR&&!hit(R.emitAgro,row.emitente)&&!hit(R.pesX,ts))return mk("VERMELHO","Despesa pessoal direta (termo: "+direto.toLowerCase()+").");
+ const localRural=localRuralExplicito(ts);
+ if(localRural)rur=rur||"destinação rural explícita";
+ const nTotal=N(tse),
+  servVeicular=/(?<![A-Z0-9])(PELICULA|INSULFILM|PPF|FILME AUTOMOTIVO|ACESSORIO AUTOMOTIVO|PECA AUTOMOTIVA|ESTETICA AUTOMOTIVA|VITRIFICACAO|CRISTALIZACAO)(?![A-Z0-9])/.exec(nTotal),
+  veiculoPessoal=/(?<![A-Z0-9])(CARRO DE PASSEIO|CARRO PARTICULAR|AUTOMOVEL PARTICULAR|VEICULO PARTICULAR|VEICULO DE PASSEIO|PORSCHE|911 CARRERA)(?![A-Z0-9])/.test(nTotal),
+  veiculoRural=/(?<![A-Z0-9])(TRATOR|MAQUINA AGRICOLA|VEICULO AGRICOLA|COLHEITADEIRA|PULVERIZADOR|IMPLEMENTO AGRICOLA)(?![A-Z0-9])/.test(nTotal);
+ if(servVeicular&&!veiculoPessoal&&!veiculoRural&&!ruralItem)return mk("LARANJA","Item automotivo identificado ("+servVeicular[0].toLowerCase()+"). "+perguntaDestino(tse),null,tipo!=="nfse");
+ if(localRural&&!pes&&!servVeicular)return mk("VERDE","Serviço/obra expressamente destinado a "+localRural.toLowerCase()+"; finalidade rural identificada. A dedutibilidade deve ser analisada separadamente.",null,false,true,true);
+ if(direto&&!core&&!rur&&!ncmR&&!hit(R.emitAgro,row.emitente)&&!hit(R.pesX,ts))return mk("VERMELHO","Despesa pessoal direta (termo: "+direto.toLowerCase()+").");
  const ecom=hit(R.ecom,row.emitente),asn=hit(R.assin,ts),
   ieR=!!(P&&P.usaIE&&P.ies&&P.ies.has(nIE((doc&&doc.ieDest)||row.ie_dest)));
  if((ecom||(asn&&!hit(R.soft,ts)))&&!core&&!ieR&&!hit(R.emitAgro,row.emitente)){
@@ -428,22 +456,25 @@ function cls1(tipo,nat,prod,cfop,row,P,doc){
  const amb=hit(R.ambP,prod)||hit(R.ambS,ts);
  if(amb){const mc=hit(R.marc,prod+" "+nat);
   if(mc)return mk("VERDE","Item de uso misto ('"+amb+"') com indício rural ('"+mc+"'). "+prod.slice(0,60)+".");
-  return mk("LARANJA","Uso misto ('"+amb+"') sem indício claro de finalidade rural: "+(prod||nat).slice(0,70)+".",null,true)}
- if(tipo==="nfse")return mk("LARANJA","Serviço NFSe – finalidade não clara. "+nat.slice(0,80),null,true);
- if(prod.length>3)return mk("LARANJA","Descrição insuficiente ou uso misto: "+prod.slice(0,70),null,true);
- return mk("LARANJA","Informações insuficientes. Natureza: "+nat.slice(0,70),null,true)}
+  return mk("LARANJA","Item identificado ("+amb.toLowerCase()+"). "+perguntaDestino(ts),null,tipo!=="nfse")}
+ const xmlPendente=identificacaoXmlPendente(doc);
+ if(xmlPendente)return mk("LARANJA",xmlPendente,null,tipo!=="nfse");
+ if(tipo==="nfse")return mk("LARANJA","Serviço identificado: "+nat.slice(0,70)+". "+perguntaDestino(ts),null,true);
+ if(prod.length>3)return mk("LARANJA","Item descrito como '"+prod.slice(0,70)+"'. Confirmar onde ou em qual atividade foi utilizado.",null,true);
+ return mk("LARANJA","Descrição do item ausente ou insuficiente. Informar o produto/serviço completo e sua aplicação.",null,true)}
 function classificar(row,P,doc,cancXml){
  const tp=String(row.tipo||"").toLowerCase(),cf=D(row.cfop).slice(0,4),pr0=String(row.produto||"");
  let r=cls1(tp,String(row.natureza||""),pr0,cf,row,P,doc);
  const seg=pr0.split(/\s*(?:;|\n|\|\|)\s*/).filter(x=>x.length>2);
  if(seg.length>1&&(r.c==="VERDE"||r.c==="VERMELHO")){const rs=seg.map(x=>cls1(tp,String(row.natureza||""),x,cf,row,P,doc).c);
   if(rs.includes("VERDE")&&rs.includes("VERMELHO"))r=mk("LARANJA","Divergência: nota com itens rurais e pessoais ("+seg.length+" itens) – separar/confirmar cada item.")}
+ if(r.c==="VERDE"&&!N(r.m).includes("DEDU"))r.m+=" Finalidade rural não implica dedutibilidade automática; analisar separadamente.";
  const st=String(row.status||"");
  if(hit(R.canc,st)||cancXml){r.s="NÃO";r.conf=false;r.m="NOTA CANCELADA/DENEGADA ("+(hit(R.canc,st)?"Status '"+st+"'":"evento de cancelamento no XML")+") – não escriturar. "+r.m}
  return r}
 function aplicaEnd(r,te,orig,addr,pv){const ref=addr?" Endereço ("+orig+"): "+addr.slice(0,80):"";
  if(r.c==="VERDE"){
-  if(te==="PESSOAL"&&r.core){r.m+=" Endereço do "+orig+" é residencial, mas o produto é essencialmente rural."+ref;return r}
+  if(te==="PESSOAL"&&(r.core||r.dest)){r.m+=" Endereço do "+orig+" é residencial, mas "+(r.dest?"a destinação rural expressa no documento":"o produto é essencialmente rural")+" foi mantida."+ref;return r}
   if(te==="PESSOAL")return mk("VERMELHO","Endereço do "+orig+" é RESIDENCIAL – não é despesa da propriedade (era rural: "+r.m+")."+ref);
   if(te==="FAZENDA")r.m+=" Endereço do "+orig+" é a propriedade rural."+ref;
   else if(te!=="SEM_INFO"&&!pv.ie&&!pv.nome)r.m+=" Sem confirmação de endereço da propriedade no XML ("+te+"); mantido pelo produto."+ref;
@@ -507,9 +538,10 @@ function indexar(itens){const idx={docs:new Map(),canc:new Set(),dup:[],err:[],i
   const ev=fi(dom,"infEvento");
   if(ev){if(tx(ev,"tpEvento")==="110111"){const c=D(tx(ev,"chNFe")||tx(ev,"chCTe"));if(c)idx.canc.add(c)}continue}
   let doc=null;const nf=fi(dom,"infNFe"),ct=fi(dom,"infCte");
-  if(nf&&!ct){const dest=fi(nf,"dest"),ent=fi(nf,"entrega"),ide=fi(nf,"ide");
+  if(nf&&!ct){const dest=fi(nf,"dest"),ent=fi(nf,"entrega"),ide=fi(nf,"ide"),
+   itens=Array.from(nf.getElementsByTagNameNS("*","det")).map(d=>{const p=fi(d,"prod");return p?{codigo:tx(p,"cProd"),descricao:tx(p,"xProd"),ncm:tx(p,"NCM"),gtin:tx(p,"cEAN")||tx(p,"cEANTrib")}:null}).filter(Boolean);
    doc={chave:D((nf.getAttribute("Id")||"").replace("NFe","")),tipo:"nfe",data:paraData(tx(ide,"dhEmi")||tx(ide,"dEmi")),
-    endDest:endr(fi(dest,"enderDest")),endEnt:ent&&tx(ent,"xLgr")?endr(ent):null,tomador:null,ieDest:tx(dest,"IE")}}
+    endDest:endr(fi(dest,"enderDest")),endEnt:ent&&tx(ent,"xLgr")?endr(ent):null,tomador:null,ieDest:tx(dest,"IE"),itens}}
   else if(fi(dom,"infNFSe")){const ns=fi(dom,"infNFSe"),tm=fi(ns,"toma"),e=tm?fi(tm,"end"):null;
    doc={chave:D((ns.getAttribute("Id")||"").replace(/^NFS/,"")),tipo:"nfse",data:paraData(tx(ns,"dhEmi")),
     endDest:e?{logradouro:tx(e,"xLgr"),numero:tx(e,"nro"),complemento:tx(e,"xCpl"),bairro:tx(e,"xBairro"),municipio:"",cep:tx(e,"CEP")}:null,endEnt:null,tomador:null,ieDest:"",desc:fixMoji(tx(ns,"xDescServ"))}}
@@ -533,7 +565,11 @@ function processar(rows,itens,P,E){const idx=itens.length?indexar(itens):{docs:n
  const g={VERDE:[],AMARELO:[],VERMELHO:[],AZUL:[],LARANJA:[]},st={},semXml=[];let reb=0,pro=0;
  for(const row of rows){const ch=D(row.chave),doc=idx.docs.get(ch);
   if(doc)idx.usados.add(ch);else if(itens.length)semXml.push(row.chave||row.numero);
-  const rc=doc&&doc.desc&&!N(row.natureza).includes(N(doc.desc).slice(0,30))?{...row,natureza:(row.natureza||"")+" | "+doc.desc}:row;
+  const itens=doc&&Array.isArray(doc.itens)?doc.itens:[],
+   xmlDesc=itens.map(i=>[i.descricao,i.codigo].filter(Boolean).join(" ")).filter(Boolean),
+   ncms=[...new Set(itens.map(i=>D(i.ncm)).filter(n=>n.length===8))],
+   base=xmlDesc.length?{...row,produto:[row.produto,...xmlDesc].filter(Boolean).join(" ; "),ncm:row.ncm||(ncms.length===1?ncms[0]:null)}:row,
+   rc=doc&&doc.desc&&!N(row.natureza).includes(N(doc.desc).slice(0,30))?{...base,natureza:(row.natureza||"")+" | "+doc.desc}:base;
   let r=classificar(rc,P,doc,idx.canc.has(ch));const antes=r.c;
   let end=null,orig="destinatário";if(doc&&doc.tipo!=="cte"){end=doc.endEnt||doc.endDest;orig=doc.endEnt?"entrega":doc.tipo==="nfse"?"tomador":"destinatário"}
   const te=doc&&doc.tipo!=="cte"?tipoEnd(E,end):"SEM_INFO",addr=end?Object.values(end).filter(Boolean).join(" | "):"";
